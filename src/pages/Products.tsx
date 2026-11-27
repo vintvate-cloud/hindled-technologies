@@ -68,7 +68,7 @@ const IconRenderer = ({ name, className }: { name: string; className?: string })
 export default function ProductsPage() {
   const [selectedProduct, setSelectedProduct] = useState<EnrichedProduct | null>(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-  const [activeApplicationId, setActiveApplicationId] = useState<string>("solar-urban-lighting");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [activeInfoTab, setActiveInfoTab] = useState<"overview" | "specs">("overview");
   const [viewingSpecImage, setViewingSpecImage] = useState(false);
   const { openDrawer } = useContactDrawer();
@@ -98,7 +98,7 @@ export default function ProductsPage() {
           app.matchingSlugs?.includes(found.slug) || app.category === found.category
         );
         if (matchingApp) {
-          setActiveApplicationId(matchingApp.id);
+          setSelectedCategory(matchingApp.id);
         }
 
         setTimeout(() => {
@@ -111,7 +111,7 @@ export default function ProductsPage() {
     } else if (rawHash) {
       const matchingApp = solutionApplications.find((app) => app.id === rawHash);
       if (matchingApp) {
-        setActiveApplicationId(matchingApp.id);
+        setSelectedCategory(matchingApp.id);
       }
       setTimeout(() => {
         const el = document.getElementById(rawHash);
@@ -152,6 +152,14 @@ export default function ProductsPage() {
     });
   }, []);
 
+  // Filter visible categories/products based on selected category tab
+  const visibleGroups = useMemo(() => {
+    if (selectedCategory === "all") {
+      return appGroupedProducts;
+    }
+    return appGroupedProducts.filter(({ app }) => app.id === selectedCategory);
+  }, [appGroupedProducts, selectedCategory]);
+
   return (
     <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-24 pb-32">
 
@@ -175,39 +183,80 @@ export default function ProductsPage() {
           </p>
         </motion.div>
 
-        {/* Minimal Application Quick Navigation Bar */}
+        {/* In-Place Category Filter Navigation Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-12 flex flex-wrap gap-2 border-t border-b border-ink/10 py-4 no-scrollbar overflow-x-auto"
+          className="mt-12 flex flex-wrap gap-2.5 border-t border-b border-ink/10 py-4 no-scrollbar overflow-x-auto items-center"
         >
-          {solutionApplications.map((app) => (
-            <a
-              key={app.id}
-              href={`#${app.id}`}
-              onClick={() => setActiveApplicationId(app.id)}
-              className={`rounded-full px-5 py-2 text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
-                activeApplicationId === app.id
-                  ? "bg-ink text-paper shadow-md"
-                  : "bg-stone text-ink/70 hover:bg-ink/10 hover:text-ink border border-ink/5"
+          {/* All Products Category Button */}
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("all")}
+            className={`rounded-full px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+              selectedCategory === "all"
+                ? "bg-signal text-white shadow-md"
+                : "bg-stone text-ink/70 hover:bg-ink/10 hover:text-ink border border-ink/5"
+            }`}
+          >
+            <span>All Products</span>
+            <span
+              className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                selectedCategory === "all" ? "bg-white/20 text-white" : "bg-ink/10 text-ink/60"
               }`}
             >
-              {app.title}
-            </a>
-          ))}
+              {enrichedCatalogue.length}
+            </span>
+          </button>
+
+          {/* Individual Category Filter Buttons */}
+          {solutionApplications.map((app) => {
+            const isSelected = selectedCategory === app.id;
+            const count = appGroupedProducts.find((g) => g.app.id === app.id)?.products.length || 0;
+            return (
+              <button
+                key={app.id}
+                type="button"
+                onClick={() => setSelectedCategory(app.id)}
+                className={`rounded-full px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+                  isSelected
+                    ? "bg-signal text-white shadow-md"
+                    : "bg-stone text-ink/70 hover:bg-ink/10 hover:text-ink border border-ink/5"
+                }`}
+              >
+                <span>{app.title}</span>
+                <span
+                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                    isSelected ? "bg-white/20 text-white" : "bg-ink/10 text-ink/60"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </motion.div>
       </section>
 
-      {/* 8 Application Storytelling Sections */}
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10 space-y-32">
-        {appGroupedProducts.map(({ app, products }, index) => (
-          <section
-            key={app.id}
-            id={app.id}
-            className="scroll-mt-32 pt-8"
+      {/* Dynamic Category Storytelling Sections */}
+      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedCategory}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-32"
           >
+            {visibleGroups.map(({ app, products }, index) => (
+              <section
+                key={app.id}
+                id={app.id}
+                className="scroll-mt-32 pt-8"
+              >
             {/* Storytelling Application Banner with Scroll Reveal */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
 
@@ -296,6 +345,8 @@ export default function ProductsPage() {
             </div>
           </section>
         ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Technical Detail Modal */}

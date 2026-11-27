@@ -8,7 +8,7 @@ export default function AboutPage() {
   const { openDrawer } = useContactDrawer();
   useMeta({
     title: "About — HINDLED Technologies",
-    description: "A professional outdoor lighting manufacturer engineering luminaires for the world's most demanding venues.",
+    description: "A professional outdoor lighting manufacturer engineering luminaires for the most demanding infrastructure venues.",
   });
 
   return (
@@ -37,7 +37,7 @@ export default function AboutPage() {
               housing tested against the environments most manufacturers retreat from.
             </p>
             <p className="mt-8 max-w-xl text-sm sm:text-base leading-relaxed text-ink/70 font-light">
-              From international sports stadiums to off-grid 360° solar smart poles, HINDLED Technologies ships luminaires that perform
+              From high-performance sports stadiums to off-grid 360° solar smart poles, HINDLED Technologies ships luminaires that perform
               when the lights matter most. Operating 100% without electricity on solar platforms with zero maintenance overheads.
             </p>
           </div>
@@ -81,7 +81,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="max-w-md text-sm text-ink/70 font-light leading-relaxed">
-              Decades of veteran leadership in strategic infrastructure consulting, international R&D, product engineering, and PSU execution.
+              Decades of veteran leadership in strategic infrastructure consulting, advanced R&D, product engineering, and PSU execution.
             </p>
           </div>
 

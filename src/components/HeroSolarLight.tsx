@@ -124,7 +124,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
 
         {/* ============================================================ CELESTIAL ORB (SUN & MOON POSITIONED TO THE LEFT) */}
         <div
-          className="absolute z-[4] pointer-events-none top-[88px] sm:top-[11vh] md:top-[12vh] lg:top-[12vh] right-[5vw] sm:right-[34vw] md:right-[38vw] lg:right-[44vw] w-10 h-10 sm:w-24 sm:h-24 md:w-[100px] md:h-[100px]"
+          className="absolute z-[4] pointer-events-none top-[80px] sm:top-[11vh] md:top-[12vh] lg:top-[12vh] right-[28vw] sm:right-[34vw] md:right-[38vw] lg:right-[44vw] w-14 h-14 sm:w-24 sm:h-24 md:w-[100px] md:h-[100px]"
         >
   {/* Day Mode Volumetric Conical Sunlight Beam (Spreads from Sun and distributes cleanly across the ADITI Solar Sleeve) */}
   <motion.div
@@ -226,28 +226,83 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
     className="sm:hidden absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
     style={{ opacity: sunOpacity }}
   >
+    {/* Outer Wide Atmospheric Solar Corona around Sun on mobile */}
+    <div
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full pointer-events-none"
+      style={{
+        background:
+          "radial-gradient(circle, rgba(255,249,214,0.50) 0%, rgba(253,224,71,0.22) 40%, rgba(251,191,36,0.05) 65%, transparent 78%)",
+      }}
+    />
+
+    {/* Volumetric Conical Sunlight Fan: Apex at Sun -> Expands outward -> Strictly stops at Pole Left Face */}
     <svg
-      className="absolute top-[40%] left-[30%] -translate-x-1/2 w-[52vw] h-[36vh] pointer-events-none mix-blend-screen overflow-visible"
-      viewBox="0 0 350 450"
+      className="absolute top-[35%] left-[40%] w-[28vw] h-[66vh] pointer-events-none mix-blend-screen overflow-hidden"
+      viewBox="0 0 300 660"
       preserveAspectRatio="none"
     >
       <defs>
-        <filter id="sunMobileBlur" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="16" />
+        {/* Hard Right Boundary Clip to guarantee zero light spill past pole on mobile */}
+        <clipPath id="sunMobileRightCut">
+          <rect x="0" y="0" width="284" height="660" />
+        </clipPath>
+
+        <filter id="sunMobileAtmosphereBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="14" />
         </filter>
-        <linearGradient id="sunMobileGrad" x1="0%" y1="0%" x2="60%" y2="100%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.80" />
-          <stop offset="25%" stopColor="#fffde7" stopOpacity="0.55" />
-          <stop offset="60%" stopColor="#fef08a" stopOpacity="0.30" />
-          <stop offset="92%" stopColor="#fde047" stopOpacity="0.14" />
+        <filter id="sunMobileConeBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+        <filter id="sunMobileCoreBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+
+        <linearGradient id="sunMobileAtmosphereGrad" x1="0%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stopColor="#fff9d6" stopOpacity="0.45" />
+          <stop offset="35%" stopColor="#fef08a" stopOpacity="0.22" />
+          <stop offset="70%" stopColor="#fde047" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+        </linearGradient>
+
+        <linearGradient id="sunMobileConeGrad" x1="0%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
+          <stop offset="16%" stopColor="#fffde7" stopOpacity="0.65" />
+          <stop offset="45%" stopColor="#fef08a" stopOpacity="0.38" />
+          <stop offset="78%" stopColor="#fde047" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+        </linearGradient>
+
+        <linearGradient id="sunMobileCoreGrad" x1="0%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+          <stop offset="18%" stopColor="#fffbeb" stopOpacity="0.68" />
+          <stop offset="50%" stopColor="#fef08a" stopOpacity="0.32" />
+          <stop offset="85%" stopColor="#fde047" stopOpacity="0.12" />
           <stop offset="100%" stopColor="#fde047" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path
-        d="M 20 20 Q 140 180 30 420 L 330 420 Q 180 180 60 20 Z"
-        fill="url(#sunMobileGrad)"
-        filter="url(#sunMobileBlur)"
-      />
+
+      <g clipPath="url(#sunMobileRightCut)">
+        {/* Layer 1: Broad Soft Atmospheric Dispersion Fan */}
+        <path
+          d="M 20 15 Q 150 180 280 470 L 280 655 Q 130 320 20 60 Z"
+          fill="url(#sunMobileAtmosphereGrad)"
+          filter="url(#sunMobileAtmosphereBlur)"
+        />
+
+        {/* Layer 2: Main Volumetric Conical Sunlight Beam */}
+        <path
+          d="M 22 22 Q 155 190 280 495 L 280 635 Q 135 310 22 50 Z"
+          fill="url(#sunMobileConeGrad)"
+          filter="url(#sunMobileConeBlur)"
+        />
+
+        {/* Layer 3: Concentrated Core Solar Shaft */}
+        <path
+          d="M 25 28 Q 160 210 275 520 L 275 600 Q 140 290 25 42 Z"
+          fill="url(#sunMobileCoreGrad)"
+          filter="url(#sunMobileCoreBlur)"
+        />
+      </g>
     </svg>
   </motion.div>
 

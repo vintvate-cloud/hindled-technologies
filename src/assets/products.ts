@@ -1098,11 +1098,11 @@ export const leadershipTeam: LeadershipMember[] = [
     experienceYears: "47+ Years",
     categoryTag: "CO-FOUNDER & TECHNICAL DIRECTOR",
     headline: "47+ Years of Engineering Mastery.",
-    subhead: "R&D innovation, international product development, manufacturing excellence, and technical-commercial solutions.",
-    bio: "Mahinder Khanna, co-founder and technical director, is an accomplished electrical engineer and lighting specialist with over 47 years in the lighting and illumination industry. With strong expertise in R&D, product development, manufacturing, and technical-commercial solutions, plus international exposure through Europe and China, he brings deep technical insight and practical experience. He supports the team in developing reliable and efficient lighting solutions.",
+    subhead: "R&D innovation, advanced product development, manufacturing excellence, and technical-commercial solutions.",
+    bio: "Mahinder Khanna, co-founder and technical director, is an accomplished electrical engineer and lighting specialist with over 47 years in the lighting and illumination industry. With strong expertise in R&D, product development, manufacturing, and technical-commercial solutions, he brings deep technical insight and practical experience. He supports the team in developing reliable and efficient lighting solutions.",
     highlights: [
       "R&D & Product Engineering",
-      "European & Asian Manufacturing Standards",
+      "Advanced Manufacturing Standards",
       "Technical-Commercial Solutions Architecture",
     ],
   },
@@ -1115,7 +1115,7 @@ export const leadershipTeam: LeadershipMember[] = [
     categoryTag: "MANAGING DIRECTOR",
     headline: "35+ Years of Visionary Infrastructure Leadership.",
     subhead: "Large-scale infrastructure lighting, strategic project marketing, and turnkey PSU execution.",
-    bio: "With an illustrious career spanning over 35 years in the lighting and electrical infrastructure industry, Anitya Kumar Rai brings exceptional leadership and technical vision to the organization. He has spearheaded large-scale infrastructure lighting projects across Central and State Government departments, Public Sector Undertakings (PSUs), and municipal development authorities. Leveraging rich global exposure and international quality benchmarks, Anitya Kumar Rai specializes in strategic project marketing, turnkey execution, and next-generation energy optimization. His leadership is anchored in delivering cost-effective, high-reliability infrastructure solutions that drive measurable power savings and long-term sustainability.",
+    bio: "With an illustrious career spanning over 35 years in the lighting and electrical infrastructure industry, Anitya Kumar Rai brings exceptional leadership and technical vision to the organization. He has spearheaded large-scale infrastructure lighting projects across Central and State Government departments, Public Sector Undertakings (PSUs), and municipal development authorities. Leveraging deep industry expertise and rigorous quality benchmarks, Anitya Kumar Rai specializes in strategic project marketing, turnkey execution, and next-generation energy optimization. His leadership is anchored in delivering cost-effective, high-reliability infrastructure solutions that drive measurable power savings and long-term sustainability.",
     highlights: [
       "Central & State Government / PSU Projects",
       "Turnkey Infrastructure Execution",
