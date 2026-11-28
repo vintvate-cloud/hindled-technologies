@@ -433,4 +433,9 @@ function MinimalProductCard({
         <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-ink group-hover:text-signal transition-colors shrink-0">
           Specs
           <ArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
-        </s
+        </span>
+      </div>
+    </motion.article>
+  );
+}
+

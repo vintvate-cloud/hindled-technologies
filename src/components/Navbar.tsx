@@ -167,4 +167,7 @@ export function Navbar() {
             })}
           </motion.div>
         )}
-   
+      </AnimatePresence>
+    </>
+  );
+}
