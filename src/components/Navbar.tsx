@@ -57,7 +57,10 @@ export function Navbar() {
         {/* Center menu links (desktop) */}
         <div className="hidden items-center gap-2 md:flex">
           {links.map((l) => {
-            const active = pathname === l.to;
+            const active =
+              l.to === "/products"
+                ? pathname === "/products" || pathname.startsWith("/products/")
+                : pathname === l.to;
 
             const baseStyle = `rounded-full px-5 py-2.5 text-xs md:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
               active
@@ -164,7 +167,4 @@ export function Navbar() {
             })}
           </motion.div>
         )}
-      </AnimatePresence>
-    </>
-  );
-}
+   
