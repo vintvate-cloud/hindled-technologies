@@ -737,10 +737,10 @@ const rawCatalogue: CatalogueItem[] = [
 ];export const catalogue: CatalogueItem[] = rawCatalogue;
 
 // Featured Products requested by user:
-// HL GAJ, HL ADITI, SANDHYA, TEJAS, SHIVA, MANGAL STAMBH WOODEN, VION LIGHTNING, ZONO POST-TOP
+// HL ADITI, HL GAJ, SANDHYA, TEJAS, SHIVA, MANGAL STAMBH WOODEN, VION LIGHTNING, ZONO POST-TOP
 export const featured: CatalogueItem[] = [
-  catalogue.find((c) => c.slug === "hl-gaj")!,
   catalogue.find((c) => c.slug === "hl-aditi")!,
+  catalogue.find((c) => c.slug === "hl-gaj")!,
   catalogue.find((c) => c.slug === "sandhya")!,
   catalogue.find((c) => c.slug === "tejas-smart-pole")!,
   catalogue.find((c) => c.slug === "shiva")!,
@@ -1099,7 +1099,7 @@ export const leadershipTeam: LeadershipMember[] = [
     categoryTag: "CO-FOUNDER & TECHNICAL DIRECTOR",
     headline: "47+ Years of Engineering Mastery.",
     subhead: "R&D innovation, advanced product development, manufacturing excellence, and technical-commercial solutions.",
-    bio: "Mahinder Khanna, co-founder and technical director, is an accomplished electrical engineer and lighting specialist with over 47 years in the lighting and illumination industry. With strong expertise in R&D, product development, manufacturing, and technical-commercial solutions, he brings deep technical insight and practical experience. He supports the team in developing reliable and efficient lighting solutions.",
+    bio: "Mahinder Khanna, co-founder and technical director, is an accomplished electrical engineer and lighting specialist with over 47 years in the lighting and illumination industry. With strong expertise in R&D, product development, manufacturing, and technical-commercial solutions, plus international exposure across global markets, he brings deep technical insight and practical experience to the team in developing reliable and efficient lighting solutions.",
     highlights: [
       "R&D & Product Engineering",
       "Advanced Manufacturing Standards",
