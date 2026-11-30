@@ -737,16 +737,16 @@ const rawCatalogue: CatalogueItem[] = [
 ];export const catalogue: CatalogueItem[] = rawCatalogue;
 
 // Featured Products requested by user:
-// HL ADITI, HL GAJ, SANDHYA, TEJAS, SHIVA, MANGAL STAMBH WOODEN, VION LIGHTNING, ZONO POST-TOP
+// HL ADITI, SANDHYA, TEJAS, SHIVA, MANGAL STAMBH WOODEN, VION LIGHTNING, ZONO POST-TOP, HL GAJ
 export const featured: CatalogueItem[] = [
   catalogue.find((c) => c.slug === "hl-aditi")!,
-  catalogue.find((c) => c.slug === "hl-gaj")!,
   catalogue.find((c) => c.slug === "sandhya")!,
   catalogue.find((c) => c.slug === "tejas-smart-pole")!,
   catalogue.find((c) => c.slug === "shiva")!,
   catalogue.find((c) => c.slug === "mangal-stambh-wooden")!,
   catalogue.find((c) => c.slug === "vion-lightning")!,
   catalogue.find((c) => c.slug === "zono-post-top")!,
+  catalogue.find((c) => c.slug === "hl-gaj")!,
 ];
 
 export const products = featured;
