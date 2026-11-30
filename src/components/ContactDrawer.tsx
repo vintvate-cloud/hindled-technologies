@@ -84,7 +84,7 @@ export function ContactDrawer() {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 220 }}
-            className="fixed bottom-0 left-0 right-0 z-50 mx-auto flex max-h-[96vh] w-full max-w-[1250px] flex-col overflow-y-auto rounded-t-[32px] md:rounded-t-[40px] bg-white px-6 pb-8 pt-10 md:px-10 md:pb-10 md:pt-10 lg:px-12 lg:pb-12 lg:pt-10 shadow-2xl text-ink border-t border-ink/5 no-scrollbar"
+            className="fixed bottom-0 left-0 right-0 z-50 mx-auto flex max-h-[96vh] w-full max-w-[1250px] flex-col overflow-y-auto md:overflow-hidden rounded-t-[32px] md:rounded-t-[40px] bg-white px-6 pb-6 pt-8 md:px-10 md:py-7 lg:px-12 lg:py-8 shadow-2xl text-ink border-t border-ink/5 no-scrollbar"
             data-lenis-prevent
           >
             {/* Close Button */}
@@ -97,10 +97,10 @@ export function ContactDrawer() {
             </button>
 
             {/* Layout Grid */}
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-14 pt-1">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10 pt-1 items-stretch">
               
               {/* Left Column: Info & Official Details */}
-              <div className="md:col-span-5 flex flex-col justify-between gap-6">
+              <div className="md:col-span-5 flex flex-col justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-mono text-signal font-bold text-xs uppercase tracking-widest">— Signal / Contact</span>
@@ -118,15 +118,15 @@ export function ContactDrawer() {
                     <span className="text-signal">LIGHT.</span>
                   </h2>
                   
-                  <p className="mt-4 text-sm leading-relaxed text-ink/75 max-w-sm font-light">
+                  <p className="mt-3 text-sm leading-relaxed text-ink/75 max-w-sm font-light">
                     Connect with our engineering desk for 360° solar lighting solutions, zero-grid infrastructure consulting, custom photometric DIALux profiles, and turnkey project execution.
                   </p>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-4">
                   {/* Official Headquarters */}
-                  <div className="border-t border-ink/10 pt-4">
-                    <div className="text-mono text-ink/40 mb-2 uppercase tracking-wider text-[10px] font-bold">Registered Office</div>
+                  <div className="border-t border-ink/10 pt-3">
+                    <div className="text-mono text-ink/40 mb-1.5 uppercase tracking-wider text-[10px] font-bold">Registered Office</div>
                     <div className="space-y-1 text-xs text-ink/80 leading-relaxed font-light">
                       <div className="font-display text-sm font-bold text-ink flex items-center gap-1.5">
                         <MapPin className="w-4 h-4 text-signal shrink-0" />
@@ -140,9 +140,9 @@ export function ContactDrawer() {
                   </div>
 
                   {/* Direct Contact Channels */}
-                  <div className="border-t border-ink/10 pt-4">
-                    <div className="text-mono text-ink/40 mb-2 uppercase tracking-wider text-[10px] font-bold">Direct Channels</div>
-                    <div className="space-y-2.5">
+                  <div className="border-t border-ink/10 pt-3">
+                    <div className="text-mono text-ink/40 mb-1.5 uppercase tracking-wider text-[10px] font-bold">Direct Channels</div>
+                    <div className="space-y-2">
                       <div className="flex items-center gap-2">
                         <Mail className="w-4 h-4 text-signal shrink-0" />
                         <a href="mailto:hindled77@gmail.com" className="font-display text-base font-bold text-ink hover:text-signal transition-colors">
@@ -179,8 +179,8 @@ export function ContactDrawer() {
               </div>
 
               {/* Right Column: Contact Form */}
-              <div className="md:col-span-7 bg-stone/40 rounded-[28px] p-6 md:p-8 lg:p-10 border border-ink/5">
-                <h3 className="font-display text-xl lg:text-2xl font-bold mb-6 text-ink">Project Inquiry</h3>
+              <div className="md:col-span-7 bg-stone/40 rounded-[28px] p-5 md:p-6 lg:p-7 border border-ink/5">
+                <h3 className="font-display text-xl lg:text-2xl font-bold mb-3.5 text-ink">Project Inquiry</h3>
                 <ContactForm />
               </div>
 
@@ -245,7 +245,7 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-2.5">
       {sent ? (
         <motion.div
           initial={{ scale: 0.95, opacity: 0 }}
@@ -263,10 +263,14 @@ function ContactForm() {
       ) : (
         <>
           <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
-          <Field label="01 / Your Name" name="name" required />
-          <Field label="02 / Email" name="email" type="email" required />
-          <Field label="03 / Phone Number" name="phone" type="tel" placeholder="+91 98765 43210" required />
-          <Field label="04 / Company / Organization" name="company" required />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+            <Field label="01 / Your Name" name="name" required />
+            <Field label="02 / Email" name="email" type="email" required />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+            <Field label="03 / Phone Number" name="phone" type="tel" placeholder="+91 98765 43210" required />
+            <Field label="04 / Company / Organization" name="company" required />
+          </div>
           <Field label="05 / Project Application" name="project" placeholder="Solar smart pole, stadium, highway, campus, CCTV..." required />
           <Field label="06 / Project Brief & Requirements" name="message" textarea required />
           {error && (
@@ -277,11 +281,11 @@ function ContactForm() {
               </a>
             </p>
           )}
-          <div className="pt-4">
+          <div className="pt-2.5">
             <button
               type="submit"
               disabled={submitting}
-              className="text-mono group w-full justify-center inline-flex items-center gap-3 border border-ink bg-ink px-6 py-4 text-xs tracking-wider text-paper hover:bg-signal hover:border-signal disabled:opacity-60 disabled:cursor-not-allowed transition-colors rounded-full cursor-pointer font-bold"
+              className="text-mono group w-full justify-center inline-flex items-center gap-3 border border-ink bg-ink px-6 py-3.5 text-xs tracking-wider text-paper hover:bg-signal hover:border-signal disabled:opacity-60 disabled:cursor-not-allowed transition-colors rounded-full cursor-pointer font-bold"
             >
               {submitting ? "Sending Signal..." : "Send Signal"}
               <span className="transition-transform group-hover:translate-x-1">→</span>

@@ -282,13 +282,19 @@ export function FeaturedProductsSection() {
                       className="w-full shrink-0 p-5 sm:p-10 lg:p-14 relative overflow-hidden group select-none"
                     >
                       {/* Subtle Ambient Solar Glow */}
-                      <div className="absolute -right-20 -top-20 w-96 h-96 bg-signal/10 rounded-full blur-[120px] pointer-events-none" />
+                      <motion.div
+                        animate={{ scale: [0.95, 1.08, 0.95], opacity: [0.55, 0.9, 0.55] }}
+                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute -right-20 -top-20 w-96 h-96 bg-signal/10 rounded-full blur-[120px] pointer-events-none"
+                      />
 
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center">
                         
                         {/* Left Image Showcase - Clean Floating Hero */}
                         <div className="lg:col-span-6 relative w-full flex items-center justify-center py-2 sm:py-8 lg:py-12 min-h-0 sm:min-h-[380px]">
-                          <img
+                          <motion.img
+                            animate={{ y: [0, -7, 0], scale: [1, 1.02, 1] }}
+                            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
                             src={prod.image}
                             alt={prod.name}
                             className="max-h-[220px] sm:max-h-[400px] lg:max-h-[440px] max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-700 drop-shadow-[0_12px_24px_rgba(0,0,0,0.1)] sm:drop-shadow-[0_20px_35px_rgba(0,0,0,0.12)] pointer-events-none"

@@ -308,7 +308,9 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
 
   {/* Sun Layer */ }
   <motion.div
-    className="absolute inset-0 rounded-full will-change-[opacity]"
+    animate={{ scale: [1, 1.07, 1], y: [0, -3, 0] }}
+    transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+    className="absolute inset-0 rounded-full will-change-[opacity,transform]"
     style={{
       background: "radial-gradient(circle, #fff6c9 0%, #f4a41d 60%, rgba(244,164,29,0) 72%)",
       opacity: sunOpacity,
@@ -399,9 +401,11 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
                   }}
                 />
 
-                {/* Subtle Active Photon Capture Pulse */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-amber-200/20 via-yellow-200/30 to-transparent mix-blend-screen animate-pulse"
+                {/* Subtle Active Photon Capture Sweep */}
+                <motion.div
+                  animate={{ y: ["-40%", "40%", "-40%"], opacity: [0.45, 0.95, 0.45] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 bg-gradient-to-b from-transparent via-yellow-200/45 to-transparent mix-blend-screen"
                 />
               </div>
             </motion.div>
@@ -621,7 +625,12 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
               transition={{ duration: 0.85, delay: 0.55, ease: "easeOut" }}
               className="mt-3.5 sm:mt-7 flex items-center"
             >
-              <BatteryChargingHUD progress={p} />
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <BatteryChargingHUD progress={p} />
+              </motion.div>
             </motion.div>
           </div>
         </div>

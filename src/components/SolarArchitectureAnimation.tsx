@@ -76,26 +76,36 @@ interface StackingCardProps {
 function StackingCard({ layer, index, total }: StackingCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const Icon = layer.icon;
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start 18%", "end 18%"],
+  });
+  const stackScale = useTransform(scrollYProgress, [0, 1], [1, index === total - 1 ? 1 : 0.92]);
+  const stackOpacity = useTransform(scrollYProgress, [0, 1], [1, index === total - 1 ? 1 : 0.72]);
 
   return (
     <div
       ref={cardRef}
-      className={`w-full relative sm:sticky top-auto sm:top-[var(--card-top)] ${index === total - 1 ? "pb-2 mb-0" : "mb-5 sm:mb-0 sm:h-[72vh]"}`}
+      className={`w-full sticky top-[var(--card-top-mobile)] sm:top-[var(--card-top)] ${index === total - 1 ? "pb-2 mb-0" : "h-[66vh] sm:h-[72vh]"}`}
       style={{
+        ["--card-top-mobile" as any]: `calc(5.5rem + ${index * 16}px)`,
         ["--card-top" as any]: `calc(5.5rem + ${index * 26}px)`,
         zIndex: index + 1,
       }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full relative rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 p-5 sm:p-12 lg:p-14 shadow-sm sm:shadow-[0_-6px_25px_rgba(0,0,0,0.03),_0_25px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] transition-shadow overflow-hidden group"
+        style={{ scale: stackScale, opacity: stackOpacity }}
+        initial={{ y: 36 }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: false, amount: 0.08 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full relative rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 p-5 sm:p-12 lg:p-14 shadow-[0_-6px_25px_rgba(0,0,0,0.03),_0_25px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] transition-shadow overflow-hidden group origin-top will-change-transform"
       >
         {/* Subtle Colored Ambient Bloom */}
-        <div
-          className="absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none opacity-20 group-hover:opacity-30 transition-opacity"
+        <motion.div
+          animate={{ scale: [1, 1.12, 1], opacity: [0.18, 0.28, 0.18] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none"
           style={{ background: layer.color }}
         />
 

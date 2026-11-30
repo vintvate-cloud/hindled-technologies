@@ -113,7 +113,7 @@ function Philosophy() {
   return (
     <section ref={sectionRef} className="relative bg-paper py-20 sm:py-28 lg:py-44 overflow-x-clip">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
-        
+
         {/* Subtle Category Badge */}
         <div className="mb-5 sm:mb-6 flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-signal shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
@@ -139,26 +139,41 @@ function Philosophy() {
           {tenets.map((b, i) => (
             <motion.div
               key={b.k}
-              initial={{ opacity: 0, y: 45 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ delay: i * 0.14, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 48, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.08 }}
+              transition={{ delay: i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -8, transition: { duration: 0.3, ease: "easeOut" } }}
+              whileTap={{ scale: 0.985 }}
               className="group relative flex flex-col justify-between rounded-3xl bg-white/80 backdrop-blur-md p-7 sm:p-9 border border-ink/10 hover:border-signal/50 hover:shadow-2xl hover:shadow-signal/10 transition-all shadow-sm overflow-hidden"
             >
-              {/* Animated Top Laser Hairline on Hover */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-signal/60 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-center" />
+              {/* Animated Top Laser Hairline */}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{ duration: 0.75, delay: i * 0.1 + 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-signal/70 to-transparent origin-center"
+              />
 
-              {/* Ambient Glowing Solar Bloom on Hover */}
-              <div className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-signal/15 blur-[70px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+              {/* Ambient Glowing Solar Bloom */}
+              <motion.div
+                animate={{ opacity: [0.4, 0.85, 0.4], scale: [0.95, 1.08, 0.95] }}
+                transition={{ duration: 4.5 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-signal/12 sm:bg-signal/15 blur-[70px] sm:opacity-0 sm:group-hover:opacity-100 pointer-events-none"
+              />
 
               <div className="relative z-10">
                 {/* Top Header: Clean SVG Icon on Right */}
                 <div className="flex items-center justify-end mb-8">
                   {/* Circular SVG Icon Container */}
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-100/90 border border-ink/10 flex items-center justify-center text-ink/75 group-hover:text-signal group-hover:border-signal/30 group-hover:bg-signal/10 transition-colors shadow-xs">
+                  <motion.div
+                    animate={{ y: [0, -3, 0] }}
+                    transition={{ duration: 3.2 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-100/90 border border-ink/10 flex items-center justify-center text-signal sm:text-ink/75 group-hover:text-signal group-hover:border-signal/30 group-hover:bg-signal/10 transition-colors shadow-xs"
+                  >
                     <b.icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[1.75]" />
-                  </div>
+                  </motion.div>
                 </div>
 
                 <h3 className="font-display text-2xl sm:text-3xl text-ink font-bold tracking-tight group-hover:text-signal transition-colors duration-300">
@@ -227,10 +242,17 @@ function About() {
 
   const aditiImages = [
     { src: "/aditi 2.jpg.jpeg", label: "Highway Avenue" },
-    { src: "/ADITI 1.jpg.jpeg", label: "Smart Column" },
+    { src: "/aditi_smart_column_landscape.jpg", label: "Smart Column" },
     { src: "/ADITI 3.jpg.jpeg", label: "Expressway Skyline" },
   ];
   const [activeAditiIdx, setActiveAditiIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveAditiIdx((prev) => (prev + 1) % aditiImages.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [aditiImages.length]);
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-paper pt-8 pb-24 lg:pt-12 lg:pb-32">
@@ -250,34 +272,28 @@ function About() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="w-full h-[220px] sm:h-[460px] lg:h-[500px] overflow-hidden rounded-[24px] sm:rounded-[32px] shadow-2xl border border-ink/10 group relative bg-stone/40 select-none"
           >
-            {/* Ambient Blurred Backdrop for contained portrait images (e.g. Smart Column) */}
-            {activeAditiIdx === 1 && (
-              <div
-                className="absolute inset-0 bg-cover bg-center blur-2xl scale-125 opacity-70 pointer-events-none"
-                style={{ backgroundImage: `url("${aditiImages[1].src}")` }}
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={aditiImages[activeAditiIdx].src}
+                src={aditiImages[activeAditiIdx].src}
+                alt="HINDLED Technologies Aditi Solar Infrastructure"
+                initial={{ opacity: 0.4, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.4 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full h-full rounded-[24px] sm:rounded-[32px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
-            )}
-
-            <img
-              key={aditiImages[activeAditiIdx].src}
-              src={aditiImages[activeAditiIdx].src}
-              alt="HINDLED Technologies Aditi Solar Infrastructure"
-              className={`w-full h-full rounded-[24px] sm:rounded-[32px] transition-all duration-700 ${
-                activeAditiIdx === 1
-                  ? "object-contain relative z-10 py-3 group-hover:scale-102"
-                  : "object-cover group-hover:scale-105"
-              }`}
-            />
+            </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none rounded-[24px] sm:rounded-[32px] z-10" />
 
-            {/* Prev / Next Chevrons on hover */}
+            {/* Prev / Next Chevrons (Visible on touchscreens + hover on desktop) */}
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 setActiveAditiIdx((prev) => (prev - 1 + aditiImages.length) % aditiImages.length);
               }}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer shadow-md"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 active:scale-95 transition-all duration-300 cursor-pointer shadow-md"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -287,7 +303,7 @@ function About() {
                 setActiveAditiIdx((prev) => (prev + 1) % aditiImages.length);
               }}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer shadow-md"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 active:scale-95 transition-all duration-300 cursor-pointer shadow-md"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -303,9 +319,8 @@ function About() {
                     key={img.src}
                     onClick={() => setActiveAditiIdx(i)}
                     aria-label={img.label}
-                    className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      i === activeAditiIdx ? "w-4 sm:w-6 bg-signal" : "w-1.5 sm:w-2 bg-white/50 hover:bg-white"
-                    }`}
+                    className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${i === activeAditiIdx ? "w-4 sm:w-6 bg-signal" : "w-1.5 sm:w-2 bg-white/50 hover:bg-white"
+                      }`}
                   />
                 ))}
               </div>
@@ -382,16 +397,23 @@ function Stats() {
         {stats.map((s, i) => (
           <motion.div
             key={s.l}
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 36, scale: 0.9 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.3 }}
-            transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: false, amount: 0.1 }}
+            transition={{ delay: i * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="min-w-0"
           >
             <div className="text-display flex flex-wrap items-baseline gap-1.5 sm:gap-2 text-ink font-bold min-w-0">
               <span className="text-3xl sm:text-5xl md:text-7xl">{s.v}</span>
               <span className="text-mono text-signal text-[10px] sm:text-xs md:text-sm font-bold">{s.u}</span>
             </div>
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ delay: i * 0.08 + 0.16, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-2.5 h-[2px] w-10 bg-signal/60 origin-left rounded-full"
+            />
             <div className="text-mono mt-2 text-ink/80 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider">{s.l}</div>
           </motion.div>
         ))}
@@ -453,10 +475,10 @@ function FAQ() {
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, x: -16, y: 20 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
+                viewport={{ once: false, amount: 0.08 }}
+                transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className="faq-row hairline-t"
               >
                 <button
@@ -544,7 +566,7 @@ function Closer() {
             Start a project
             <span className="transition-transform group-hover:translate-x-2">→</span>
           </button>
-          
+
           <Link
             to="/products"
             className="text-mono inline-flex items-center gap-3 rounded-full border border-ink/20 hover:border-ink px-8 py-5 text-xs font-bold uppercase tracking-widest text-ink transition-colors"
