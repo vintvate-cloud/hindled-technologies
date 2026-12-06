@@ -559,11 +559,11 @@ function Closer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 flex flex-wrap items-center gap-6 will-change-transform transform-gpu"
+          className="mt-10 sm:mt-14 flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-6 will-change-transform transform-gpu"
         >
           <button
             onClick={openDrawer}
-            className="text-mono group inline-flex items-center gap-4 rounded-full border border-ink bg-ink px-10 py-5 text-xs font-bold uppercase tracking-widest text-white hover:border-signal hover:bg-signal cursor-pointer shadow-xl transition-all"
+            className="text-mono group flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 sm:gap-4 rounded-full border border-ink bg-ink px-4 py-3.5 sm:px-10 sm:py-5 text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-white hover:border-signal hover:bg-signal cursor-pointer shadow-xl transition-all whitespace-nowrap"
           >
             Start a project
             <span className="transition-transform group-hover:translate-x-2">→</span>
@@ -571,7 +571,7 @@ function Closer() {
 
           <Link
             to="/products"
-            className="text-mono inline-flex items-center gap-3 rounded-full border border-ink/20 hover:border-ink px-8 py-5 text-xs font-bold uppercase tracking-widest text-ink transition-colors"
+            className="text-mono flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 sm:gap-3 rounded-full border border-ink/20 hover:border-ink px-4 py-3.5 sm:px-8 sm:py-5 text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-ink transition-colors whitespace-nowrap"
           >
             Browse Products
           </Link>
