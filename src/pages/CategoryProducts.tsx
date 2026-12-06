@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { useMemo, useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "framer-motion";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import { enrichedCatalogue, solutionApplications, type EnrichedProduct } from "@/assets/products";
 import { useContactDrawer } from "../components/ContactDrawer";
@@ -127,12 +127,24 @@ export default function CategoryProductsPage() {
     }
   };
 
+  const { scrollYProgress } = useScroll();
+  const scrollScaleX = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    mass: 0.15,
+  });
+
   if (!currentApp) {
     return <Navigate to="/products" replace />;
   }
 
   return (
     <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-28 sm:pt-32 pb-28">
+      {/* Smooth Scroll Progress Hairline */}
+      <motion.div
+        style={{ scaleX: scrollScaleX }}
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-signal origin-left z-40 pointer-events-none will-change-transform"
+      />
       <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
         {/* Top Minimal Navigation Strip */}
         <motion.div
@@ -386,13 +398,27 @@ function MinimalProductCard({
   onOpen: () => void;
 }) {
   const primarySpec = p.specs["Power Range"] || p.specs["Wattage"] || p.specs["Rated Power"] || "Specification Sheet";
+  const cardRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    mass: 0.15,
+  });
+  const imgY = useTransform(smoothProgress, [0, 1], ["-3%", "3%"]);
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.5, delay: Math.min(idx * 0.045, 0.35), ease: LUXURY_EASE }}
+      ref={cardRef}
+      initial={{ opacity: 0, y: 26, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, delay: (idx % 4) * 0.06, ease: LUXURY_EASE }}
       whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.98 }}
       onClick={onOpen}
       role="button"
       tabIndex={0}
@@ -402,14 +428,15 @@ function MinimalProductCard({
           onOpen();
         }
       }}
-      className="group flex flex-col justify-between rounded-[24px] border border-ink/10 bg-stone p-4 transition-colors duration-300 hover:border-signal hover:shadow-lg cursor-pointer"
+      className="group flex flex-col justify-between rounded-[24px] border border-ink/10 bg-stone p-4 transition-colors duration-300 hover:border-signal hover:shadow-lg cursor-pointer will-change-transform transform-gpu"
     >
       <div>
         <div className="relative w-full rounded-[18px] bg-paper border border-ink/5 aspect-[4/3] flex items-center justify-center p-4 overflow-hidden">
-          <img
+          <motion.img
             src={p.image}
             alt={p.name}
-            className="max-h-full max-w-full w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            style={{ y: imgY }}
+            className="max-h-full max-w-full w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform transform-gpu"
           />
           <span className="font-mono absolute top-3 left-3 text-[10px] bg-paper/90 backdrop-blur-md px-2.5 py-0.5 rounded-full text-ink/80 border border-ink/10 font-bold">
             {p.code}
@@ -426,7 +453,14 @@ function MinimalProductCard({
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between px-1">
+      <div className="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between px-1 relative">
+        <motion.span
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: (idx % 4) * 0.06 + 0.1, ease: LUXURY_EASE }}
+          className="absolute top-0 left-0 h-[1.5px] w-12 bg-signal/60 origin-left"
+        />
         <span className="text-[11px] font-mono text-ink/55 truncate pr-2">
           {primarySpec}
         </span>

@@ -21,10 +21,11 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   return (
     <div className="overflow-hidden py-1">
       <motion.div
-        initial={{ y: "110%" }}
-        whileInView={{ y: "0%" }}
-        viewport={{ once: false }}
-        transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ y: "105%", opacity: 0.2 }}
+        whileInView={{ y: "0%", opacity: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+        className="will-change-transform transform-gpu"
       >
         {children}
       </motion.div>
@@ -139,28 +140,29 @@ function Philosophy() {
           {tenets.map((b, i) => (
             <motion.div
               key={b.k}
-              initial={{ opacity: 0, y: 48, scale: 0.95 }}
+              initial={{ opacity: 0, y: 32, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.08 }}
-              transition={{ delay: i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: i * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -8, transition: { duration: 0.3, ease: "easeOut" } }}
               whileTap={{ scale: 0.985 }}
-              className="group relative flex flex-col justify-between rounded-3xl bg-white/80 backdrop-blur-md p-7 sm:p-9 border border-ink/10 hover:border-signal/50 hover:shadow-2xl hover:shadow-signal/10 transition-all shadow-sm overflow-hidden"
+              className="group relative flex flex-col justify-between rounded-3xl bg-white/85 sm:bg-white/80 sm:backdrop-blur-md p-7 sm:p-9 border border-ink/10 hover:border-signal/50 hover:shadow-2xl hover:shadow-signal/10 transition-all shadow-sm overflow-hidden will-change-transform transform-gpu"
             >
               {/* Animated Top Laser Hairline */}
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.75, delay: i * 0.1 + 0.1, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: i * 0.08 + 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-signal/70 to-transparent origin-center"
               />
 
-              {/* Ambient Glowing Solar Bloom */}
+              {/* Lightweight static glow on mobile; animated solar bloom on sm+ */}
+              <div className="sm:hidden absolute -right-12 -top-12 w-36 h-36 rounded-full bg-signal/10 blur-2xl pointer-events-none" />
               <motion.div
                 animate={{ opacity: [0.4, 0.85, 0.4], scale: [0.95, 1.08, 0.95] }}
                 transition={{ duration: 4.5 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-signal/12 sm:bg-signal/15 blur-[70px] sm:opacity-0 sm:group-hover:opacity-100 pointer-events-none"
+                className="hidden sm:block absolute -right-16 -top-16 w-52 h-52 rounded-full bg-signal/15 blur-[70px] opacity-0 group-hover:opacity-100 pointer-events-none"
               />
 
               <div className="relative z-10">
@@ -200,11 +202,11 @@ function Philosophy() {
 
         {/* Consultancy & Turnkey Solutions Callout with Scroll Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-20 sm:mt-28 rounded-3xl bg-stone/60 border border-ink/10 p-8 sm:p-12 md:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8 backdrop-blur-sm shadow-sm"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-20 sm:mt-28 rounded-3xl bg-stone/60 border border-ink/10 p-8 sm:p-12 md:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8 sm:backdrop-blur-sm shadow-sm will-change-transform transform-gpu"
         >
           <div className="max-w-2xl">
             <div className="font-sans text-xs uppercase tracking-wider text-signal font-bold mb-3">
@@ -266,11 +268,11 @@ function About() {
       <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 px-5 sm:px-6 lg:px-10 items-start">
         <div className="lg:col-span-6 flex items-start -mt-2 lg:-mt-6 min-w-0">
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.3 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-[220px] sm:h-[460px] lg:h-[500px] overflow-hidden rounded-[24px] sm:rounded-[32px] shadow-2xl border border-ink/10 group relative bg-stone/40 select-none"
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full h-[220px] sm:h-[460px] lg:h-[500px] overflow-hidden rounded-[24px] sm:rounded-[32px] shadow-2xl border border-ink/10 group relative bg-stone/40 select-none will-change-transform transform-gpu"
           >
             <AnimatePresence mode="wait">
               <motion.img
@@ -330,10 +332,10 @@ function About() {
 
         <div className="lg:col-span-6 flex flex-col justify-start -mt-2 sm:-mt-4 lg:-mt-8 min-w-0">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55 }}
             className="text-mono text-xs uppercase tracking-widest text-signal font-bold"
           >
             About — The Studio
@@ -349,10 +351,10 @@ function About() {
           </h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.65, delay: 0.15 }}
             className="mt-4 max-w-2xl text-base sm:text-xl md:text-2xl leading-relaxed text-ink/90 font-medium"
           >
             HINDLED Technologies is a focused engineering collective specializing in precision outdoor lighting, zero-grid solar infrastructure, and broadcast stadium luminaires. Every instrument is calibrated to a project's geometry, DIALux photometric code, and atmosphere.
@@ -366,11 +368,11 @@ function About() {
             ].map((s, i) => (
               <motion.div
                 key={s.v}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false }}
-                transition={{ delay: 0.2 + i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="min-w-0"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="min-w-0 will-change-transform transform-gpu"
               >
                 <div className="text-display text-3xl sm:text-4xl text-ink md:text-5xl font-bold">{s.k}</div>
                 <div className="text-mono mt-2 text-ink/80 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider">{s.v}</div>
@@ -397,11 +399,11 @@ function Stats() {
         {stats.map((s, i) => (
           <motion.div
             key={s.l}
-            initial={{ opacity: 0, y: 36, scale: 0.9 }}
+            initial={{ opacity: 0, y: 28, scale: 0.94 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.1 }}
-            transition={{ delay: i * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="min-w-0"
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ delay: i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="min-w-0 will-change-transform transform-gpu"
           >
             <div className="text-display flex flex-wrap items-baseline gap-1.5 sm:gap-2 text-ink font-bold min-w-0">
               <span className="text-3xl sm:text-5xl md:text-7xl">{s.v}</span>
@@ -410,8 +412,8 @@ function Stats() {
             <motion.div
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ delay: i * 0.08 + 0.16, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: i * 0.07 + 0.14, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="mt-2.5 h-[2px] w-10 bg-signal/60 origin-left rounded-full"
             />
             <div className="text-mono mt-2 text-ink/80 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider">{s.l}</div>
@@ -454,11 +456,11 @@ function FAQ() {
     <section ref={ref} className="bg-paper py-20 sm:py-32 lg:py-48 overflow-x-clip">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 px-5 sm:px-6 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="md:col-span-4 min-w-0"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="md:col-span-4 min-w-0 will-change-transform transform-gpu"
         >
           <div className="text-mono text-xs uppercase tracking-widest text-signal font-bold">FAQ</div>
           <h2 className="text-display mt-4 text-ink text-2xl sm:text-4xl md:text-[3rem] leading-[1.02] md:leading-[0.95] tracking-[-0.03em] md:tracking-[-0.04em] font-bold">
@@ -475,11 +477,11 @@ function FAQ() {
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -16, y: 20 }}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: false, amount: 0.08 }}
-                transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="faq-row hairline-t"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="faq-row hairline-t will-change-transform transform-gpu"
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
@@ -553,11 +555,11 @@ function Closer() {
         </h2>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 flex flex-wrap items-center gap-6"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-14 flex flex-wrap items-center gap-6 will-change-transform transform-gpu"
         >
           <button
             onClick={openDrawer}
