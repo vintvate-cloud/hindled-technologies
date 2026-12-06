@@ -1,3 +1,4 @@
+import "lenis/dist/lenis.css";
 import { ReactLenis, useLenis } from "lenis/react";
 import { type ReactNode, useEffect } from "react";
 import gsap from "gsap";
@@ -26,9 +27,13 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
+        lerp: 0.09,
+        duration: 1.2,
         smoothWheel: true,
-        touchMultiplier: 1.15,
+        syncTouch: true,
+        touchMultiplier: 1.2,
+        wheelMultiplier: 1,
+        anchors: true,
       }}
     >
       <LenisScrollTriggerSync />

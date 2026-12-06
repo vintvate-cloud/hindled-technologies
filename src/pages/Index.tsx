@@ -23,7 +23,7 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
       <motion.div
         initial={{ y: "105%", opacity: 0.2 }}
         whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
         className="will-change-transform transform-gpu"
       >
@@ -142,7 +142,7 @@ function Philosophy() {
               key={b.k}
               initial={{ opacity: 0, y: 32, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.1 }}
+              viewport={{ once: false, amount: 0.1 }}
               transition={{ delay: i * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -8, transition: { duration: 0.3, ease: "easeOut" } }}
               whileTap={{ scale: 0.985 }}
@@ -152,7 +152,7 @@ function Philosophy() {
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: false, amount: 0.15 }}
                 transition={{ duration: 0.7, delay: i * 0.08 + 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-signal/70 to-transparent origin-center"
               />
@@ -204,7 +204,7 @@ function Philosophy() {
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="mt-20 sm:mt-28 rounded-3xl bg-stone/60 border border-ink/10 p-8 sm:p-12 md:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8 sm:backdrop-blur-sm shadow-sm will-change-transform transform-gpu"
         >
@@ -270,7 +270,7 @@ function About() {
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="w-full h-[220px] sm:h-[460px] lg:h-[500px] overflow-hidden rounded-[24px] sm:rounded-[32px] shadow-2xl border border-ink/10 group relative bg-stone/40 select-none will-change-transform transform-gpu"
           >
@@ -334,7 +334,7 @@ function About() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.55 }}
             className="text-mono text-xs uppercase tracking-widest text-signal font-bold"
           >
@@ -353,7 +353,7 @@ function About() {
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.65, delay: 0.15 }}
             className="mt-4 max-w-2xl text-base sm:text-xl md:text-2xl leading-relaxed text-ink/90 font-medium"
           >
@@ -370,7 +370,7 @@ function About() {
                 key={s.v}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: false, amount: 0.15 }}
                 transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="min-w-0 will-change-transform transform-gpu"
               >
@@ -401,7 +401,7 @@ function Stats() {
             key={s.l}
             initial={{ opacity: 0, y: 28, scale: 0.94 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ delay: i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="min-w-0 will-change-transform transform-gpu"
           >
@@ -412,7 +412,7 @@ function Stats() {
             <motion.div
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ delay: i * 0.07 + 0.14, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="mt-2.5 h-[2px] w-10 bg-signal/60 origin-left rounded-full"
             />
@@ -458,7 +458,7 @@ function FAQ() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="md:col-span-4 min-w-0 will-change-transform transform-gpu"
         >
@@ -479,7 +479,7 @@ function FAQ() {
                 key={i}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
+                viewport={{ once: false, amount: 0.1 }}
                 transition={{ duration: 0.5, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 className="faq-row hairline-t will-change-transform transform-gpu"
               >
@@ -557,7 +557,7 @@ function Closer() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="mt-14 flex flex-wrap items-center gap-6 will-change-transform transform-gpu"
         >

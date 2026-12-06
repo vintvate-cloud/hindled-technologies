@@ -28,15 +28,17 @@ function CategoryCard({
   });
   const imgY = useTransform(smoothProgress, [0, 1], ["-4%", "4%"]);
 
+  const fromLeft = idx % 2 === 0;
+
   return (
     <motion.div
       ref={cardRef}
-      initial={{ opacity: 0, y: 28, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      initial={{ opacity: 0, x: fromLeft ? -36 : 36, y: 12, scale: 0.97 }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.12 }}
       transition={{
         duration: 0.65,
-        delay: (idx % 3) * 0.07,
+        delay: (idx % 3) * 0.06,
         ease: LUXURY_EASE,
       }}
       whileTap={{ scale: 0.985 }}
@@ -133,7 +135,7 @@ export default function ProductsPage() {
   });
 
   return (
-    <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-28 sm:pt-36 pb-28">
+    <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-28 sm:pt-36 pb-28 overflow-x-clip">
       {/* Smooth Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX }}

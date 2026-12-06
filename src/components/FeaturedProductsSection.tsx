@@ -186,7 +186,7 @@ export function FeaturedProductsSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10 sm:mb-14 will-change-transform transform-gpu"
         >
@@ -194,7 +194,7 @@ export function FeaturedProductsSection() {
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               transition={{ duration: 0.55, delay: 0.08 }}
               className="font-sans text-xs uppercase tracking-wider text-signal font-bold block mb-3"
             >
@@ -211,7 +211,7 @@ export function FeaturedProductsSection() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 0.55, delay: 0.15 }}
             className="self-start md:self-end"
           >

@@ -141,7 +141,7 @@ export function Footer() {
           <motion.h1 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 0.15, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: false, amount: 0.1 }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             className="font-display text-[22vw] md:text-[18vw] leading-none tracking-[-0.04em] font-extrabold text-paper select-none"
           >

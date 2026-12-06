@@ -1,45 +1,239 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { useMeta } from "../hooks/use-meta";
 import { leadershipTeam } from "@/assets/products";
 import { CheckCircle2 } from "lucide-react";
-import { useContactDrawer } from "../components/ContactDrawer";
+
+const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+function LeadershipCard({
+  member,
+  index,
+}: {
+  member: (typeof leadershipTeam)[number];
+  index: number;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    mass: 0.15,
+  });
+  const imgY = useTransform(smoothProgress, [0, 1], ["-3.5%", "3.5%"]);
+  const cardScale = useTransform(smoothProgress, [0, 0.25, 0.8, 1], [0.97, 1, 1, 0.985]);
+
+  return (
+    <div ref={cardRef} className="space-y-8">
+      {/* Individual Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: SMOOTH_EASE }}
+        className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 will-change-transform transform-gpu"
+      >
+        <div>
+          <span className="text-mono text-xs uppercase tracking-widest text-signal font-bold block mb-1">
+            — {member.categoryTag}
+          </span>
+          <h3 className="text-display text-xl sm:text-2xl md:text-3xl font-bold text-ink">
+            {member.headline}
+          </h3>
+        </div>
+        <p className="max-w-lg text-xs sm:text-sm text-ink/70 font-light leading-relaxed">
+          {member.subhead}
+        </p>
+      </motion.div>
+
+      {/* Profile Card */}
+      <motion.div
+        style={{ scale: cardScale }}
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.08 }}
+        transition={{ duration: 0.7, ease: SMOOTH_EASE }}
+        className="rounded-[36px] bg-stone border border-ink/15 p-8 md:p-14 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center will-change-transform transform-gpu"
+      >
+        {/* Photo Container */}
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: SMOOTH_EASE }}
+          className={`lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left will-change-transform transform-gpu ${
+            index % 2 === 1 ? "lg:order-2" : ""
+          }`}
+        >
+          <div className="w-full max-w-[440px] flex flex-col gap-4">
+            <div className="relative w-full h-[400px] sm:h-[480px] md:h-[540px] lg:h-[580px] rounded-[32px] overflow-hidden border-2 border-ink/20 shadow-2xl bg-paper group">
+              <motion.img
+                src={member.image}
+                alt={member.name}
+                style={{ y: imgY, scale: 1.07 }}
+                className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700 will-change-transform transform-gpu"
+              />
+            </div>
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.15, ease: SMOOTH_EASE }}
+              className="w-full text-center font-mono text-xs md:text-sm font-bold uppercase tracking-widest bg-paper text-ink py-3.5 px-4 rounded-2xl border border-ink/15 shadow-sm"
+            >
+              {member.experienceYears} Industry Leadership
+            </motion.span>
+          </div>
+        </motion.div>
+
+        {/* Biography & Impact */}
+        <div
+          className={`lg:col-span-7 space-y-8 flex flex-col justify-between ${
+            index % 2 === 1 ? "lg:order-1" : ""
+          }`}
+        >
+          <div className="space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: SMOOTH_EASE }}
+              className="will-change-transform transform-gpu"
+            >
+              <span className="text-mono text-xs font-bold uppercase tracking-widest text-signal block mb-2">
+                — BIOGRAPHY &amp; IMPACT
+              </span>
+              <h4 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">
+                {member.name}
+              </h4>
+              <p className="text-xs sm:text-sm text-signal font-mono font-bold tracking-wider uppercase mt-2">
+                {member.title}
+              </p>
+            </motion.div>
+
+            {/* Editorial Bio Quote */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.65, delay: 0.16, ease: SMOOTH_EASE }}
+              className="border-l-3 border-signal pl-5 py-1 will-change-transform transform-gpu"
+            >
+              <p className="text-sm sm:text-base lg:text-lg text-ink/85 font-light leading-relaxed">
+                "{member.bio}"
+              </p>
+            </motion.div>
+
+            {/* Highlights Pill Badges */}
+            <div className="pt-4 border-t border-ink/10">
+              <span className="text-mono text-[10px] uppercase tracking-wider text-ink/50 font-bold block mb-3">
+                CORE LEADERSHIP PILLARS
+              </span>
+              <div className="flex flex-wrap gap-2.5">
+                {member.highlights.map((h, i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.45, delay: 0.18 + i * 0.06, ease: SMOOTH_EASE }}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-paper text-ink px-3.5 py-1.5 rounded-xl border border-ink/10 shadow-xs will-change-transform transform-gpu"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-signal" />
+                    {h}
+                  </motion.span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function AboutPage() {
-  const { openDrawer } = useContactDrawer();
   useMeta({
     title: "About — HINDLED Technologies",
-    description: "A professional outdoor lighting manufacturer engineering luminaires for the most demanding infrastructure venues.",
+    description:
+      "A professional outdoor lighting manufacturer engineering luminaires for the most demanding infrastructure venues.",
+  });
+
+  const { scrollYProgress } = useScroll();
+  const scrollScaleX = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    mass: 0.15,
   });
 
   return (
     <>
+      {/* Smooth Scroll Progress Hairline */}
+      <motion.div
+        style={{ scaleX: scrollScaleX }}
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-signal origin-left z-40 pointer-events-none will-change-transform"
+      />
+
       <section className="bg-paper pt-28 pb-12 sm:pt-40 sm:pb-32">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
-          <div className="text-mono mb-6 sm:mb-8 text-ink/60">— Studio / About</div>
-          <h1 className="text-display text-ink text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.04] font-bold [word-spacing:0.12em] tracking-tight">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: SMOOTH_EASE }}
+            className="text-mono mb-6 sm:mb-8 text-ink/60"
+          >
+            — Studio / About
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: SMOOTH_EASE }}
+            className="text-display text-ink text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.04] font-bold [word-spacing:0.12em] tracking-tight will-change-transform transform-gpu"
+          >
             WE DON'T MAKE
             <br />
             FIXTURES. WE
             <br />
             <span className="text-signal block mt-2 sm:mt-4">SHAPE LIGHT.</span>
-          </h1>
+          </motion.h1>
         </div>
       </section>
 
       <section className="bg-paper pb-12 sm:pb-32">
         <div className="mx-auto grid max-w-[1600px] gap-8 sm:gap-16 px-6 md:grid-cols-12 lg:px-10">
-          <div className="md:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: SMOOTH_EASE }}
+            className="md:col-span-5"
+          >
             <div className="text-mono text-ink/50 text-xs uppercase tracking-widest font-bold">Manifesto</div>
-          </div>
+          </motion.div>
           <div className="md:col-span-7">
-            <p className="text-display text-2xl sm:text-3xl leading-tight text-ink md:text-5xl font-bold">
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: SMOOTH_EASE }}
+              className="text-display text-2xl sm:text-3xl leading-tight text-ink md:text-5xl font-bold will-change-transform transform-gpu"
+            >
               Light is infrastructure. We engineer it like aerospace, every optic, driver, vertical PV module, and
               housing tested against the environments most manufacturers retreat from.
-            </p>
-            <p className="mt-8 max-w-xl text-sm sm:text-base leading-relaxed text-ink/70 font-light">
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.65, delay: 0.1, ease: SMOOTH_EASE }}
+              className="mt-8 max-w-xl text-sm sm:text-base leading-relaxed text-ink/70 font-light will-change-transform transform-gpu"
+            >
               From high-performance sports stadiums to off-grid 360° solar smart poles, HINDLED Technologies ships luminaires that perform
               when the lights matter most. Operating 100% without electricity on solar platforms with zero maintenance overheads.
-            </p>
+            </motion.p>
           </div>
         </div>
       </section>
@@ -54,12 +248,20 @@ export default function AboutPage() {
           ].map((s, i) => (
             <motion.div
               key={s.l}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
+              initial={{ opacity: 0, y: 26, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease: SMOOTH_EASE }}
+              className="will-change-transform transform-gpu"
             >
               <div className="text-display text-5xl md:text-7xl font-bold text-ink">{s.v}</div>
+              <motion.div
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: i * 0.08 + 0.12, ease: SMOOTH_EASE }}
+                className="mt-2.5 h-[2px] w-10 bg-signal/60 origin-left rounded-full"
+              />
               <div className="text-mono mt-2 text-ink/60 text-xs uppercase tracking-wider font-bold">{s.l}</div>
             </motion.div>
           ))}
@@ -69,124 +271,47 @@ export default function AboutPage() {
       {/* Leadership & Technical Advisory Section */}
       <section className="bg-paper text-ink pt-14 pb-16 sm:py-24 relative overflow-hidden">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-10 space-y-12 sm:space-y-24">
-
           {/* Main Section Header */}
-          <div className="pb-2 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: SMOOTH_EASE }}
+            className="pb-2 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 will-change-transform transform-gpu"
+          >
             <div>
               <span className="text-mono text-xs uppercase tracking-widest text-signal font-bold block mb-2">
-                — EXECUTIVE LEADERSHIP & TECHNICAL MASTERY
+                — EXECUTIVE LEADERSHIP &amp; TECHNICAL MASTERY
               </span>
               <h2 className="text-display text-ink text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.02] tracking-[-0.03em] font-bold">
                 Guided by Over <span className="text-signal">125+ Years</span> of Combined Expertise.
               </h2>
             </div>
             <p className="max-w-md text-sm text-ink/70 font-light leading-relaxed">
-              Decades of veteran leadership in strategic infrastructure consulting, advanced R&D, product engineering, and PSU execution.
+              Decades of veteran leadership in strategic infrastructure consulting, advanced R&amp;D, product engineering, and PSU execution.
             </p>
-          </div>
+          </motion.div>
 
           {/* Leadership Profiles Sequential Showcase */}
           <div className="space-y-12 sm:space-y-20">
             {leadershipTeam.map((member, index) => (
-              <motion.div
-                key={member.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                className="space-y-8"
-              >
-                {/* Individual Header */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4">
-                  <div>
-                    <span className="text-mono text-xs uppercase tracking-widest text-signal font-bold block mb-1">
-                      — {member.categoryTag}
-                    </span>
-                    <h3 className="text-display text-xl sm:text-2xl md:text-3xl font-bold text-ink">
-                      {member.headline}
-                    </h3>
-                  </div>
-                  <p className="max-w-lg text-xs sm:text-sm text-ink/70 font-light leading-relaxed">
-                    {member.subhead}
-                  </p>
-                </div>
-
-                {/* Profile Card */}
-                <div className="rounded-[36px] bg-stone border border-ink/15 p-8 md:p-14 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-
-                  {/* Photo Container */}
-                  <div className={`lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left ${index % 2 === 1 ? 'lg:order-2' : ''
-                    }`}>
-                    <div className="w-full max-w-[440px] flex flex-col gap-4">
-                      <div className="relative w-full h-[400px] sm:h-[480px] md:h-[540px] lg:h-[580px] rounded-[32px] overflow-hidden border-2 border-ink/20 shadow-2xl bg-paper group">
-                        <img
-                          src={member.image}
-                          alt={member.name}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                        />
-                      </div>
-                      <span className="w-full text-center font-mono text-xs md:text-sm font-bold uppercase tracking-widest bg-paper text-ink py-3.5 px-4 rounded-2xl border border-ink/15 shadow-sm">
-                        {member.experienceYears} Industry Leadership
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Biography & Impact */}
-                  <div className={`lg:col-span-7 space-y-8 flex flex-col justify-between ${index % 2 === 1 ? 'lg:order-1' : ''
-                    }`}>
-                    <div className="space-y-6">
-                      <div>
-                        <span className="text-mono text-xs font-bold uppercase tracking-widest text-signal block mb-2">
-                          — BIOGRAPHY & IMPACT
-                        </span>
-                        <h4 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">
-                          {member.name}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-signal font-mono font-bold tracking-wider uppercase mt-2">
-                          {member.title}
-                        </p>
-                      </div>
-
-                      {/* Editorial Bio Quote */}
-                      <div className="border-l-3 border-signal pl-5 py-1">
-                        <p className="text-sm sm:text-base lg:text-lg text-ink/85 font-light leading-relaxed">
-                          "{member.bio}"
-                        </p>
-                      </div>
-
-                      {/* Highlights Pill Badges */}
-                      <div className="pt-4 border-t border-ink/10">
-                        <span className="text-mono text-[10px] uppercase tracking-wider text-ink/50 font-bold block mb-3">
-                          CORE LEADERSHIP PILLARS
-                        </span>
-                        <div className="flex flex-wrap gap-2.5">
-                          {member.highlights.map((h, i) => (
-                            <span
-                              key={i}
-                              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-paper text-ink px-3.5 py-1.5 rounded-xl border border-ink/10 shadow-xs"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-signal" />
-                              {h}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </motion.div>
+              <LeadershipCard key={member.id} member={member} index={index} />
             ))}
           </div>
-
         </div>
       </section>
 
       <section className="bg-paper py-20 sm:py-32 overflow-hidden">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
-          <h2 className="text-display text-ink text-3xl sm:text-4xl md:text-5xl leading-[0.95] font-bold">
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: SMOOTH_EASE }}
+            className="text-display text-ink text-3xl sm:text-4xl md:text-5xl leading-[0.95] font-bold will-change-transform transform-gpu"
+          >
             VENUES WE'VE LIT.
-          </h2>
+          </motion.h2>
         </div>
       </section>
     </>
