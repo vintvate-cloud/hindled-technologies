@@ -122,6 +122,79 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
           <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_20px_30px,#fff,rgba(0,0,0,0)),radial-gradient(1.5px_1.5px_at_80px_120px,#ffffff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_160px_60px,#ffd599,rgba(0,0,0,0)),radial-gradient(2px_2px_at_240px_180px,#ffffff,rgba(0,0,0,0)),radial-gradient(1.5px_1.5px_at_320px_90px,#a5c4ff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_420px_220px,#ffffff,rgba(0,0,0,0)),radial-gradient(2px_2px_at_560px_80px,#ffffff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_680px_260px,#ffd599,rgba(0,0,0,0)),radial-gradient(1.5px_1.5px_at_800px_140px,#ffffff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_950px_70px,#a5c4ff,rgba(0,0,0,0)),radial-gradient(2px_2px_at_1100px_210px,#ffffff,rgba(0,0,0,0))] bg-repeat bg-[size:360px_360px] opacity-80" />
         </motion.div>
 
+        {/* Minimal Day Ambience: Drifting Clouds & Birds (fades out with the day sky) */}
+        <motion.div
+          className="absolute inset-0 z-[3] pointer-events-none will-change-[opacity]"
+          style={{ opacity: daySkyOpacity }}
+          aria-hidden="true"
+        >
+          {[
+            { top: "14%", w: 150, dur: 90, delay: -20, o: 0.85 },
+            { top: "26%", w: 100, dur: 120, delay: -70, o: 0.6 },
+            { top: "9%", w: 80, dur: 140, delay: -110, o: 0.5 },
+            { top: "5%", w: 190, dur: 110, delay: -50, o: 0.75 },
+            { top: "33%", w: 120, dur: 100, delay: -5, o: 0.55 },
+            { top: "19%", w: 70, dur: 150, delay: -90, o: 0.45 },
+            { top: "40%", w: 160, dur: 130, delay: -35, o: 0.4 },
+            { top: "11%", w: 110, dur: 95, delay: -80, o: 0.65 },
+          ].map((c, i) => (
+            <motion.svg
+              key={`cloud-${i}`}
+              viewBox="0 0 120 40"
+              className="absolute left-0"
+              style={{ top: c.top, width: c.w, opacity: c.o }}
+              initial={{ x: "-20vw" }}
+              animate={{ x: "110vw" }}
+              transition={{ duration: c.dur, delay: c.delay, repeat: Infinity, ease: "linear" }}
+            >
+              <path
+                d="M20 34 Q6 34 8 24 Q10 15 22 17 Q26 6 40 8 Q50 0 62 8 Q76 4 82 16 Q98 14 100 26 Q102 34 90 34 Z"
+                fill="white"
+              />
+            </motion.svg>
+          ))}
+
+          {[
+            { top: "20%", dur: 38, delay: -5, s: 1 },
+            { top: "23%", dur: 38, delay: -6.2, s: 0.75 },
+            { top: "18%", dur: 38, delay: -7.1, s: 0.85 },
+            { top: "17%", dur: 46, delay: -28, s: 0.65 },
+            { top: "28%", dur: 42, delay: -18, s: 0.9 },
+            { top: "30%", dur: 42, delay: -19.3, s: 0.7 },
+            { top: "12%", dur: 52, delay: -40, s: 0.55 },
+            { top: "14%", dur: 52, delay: -41.4, s: 0.5 },
+            { top: "35%", dur: 34, delay: -12, s: 0.8 },
+          ].map((b, i) => (
+            <motion.div
+              key={`bird-${i}`}
+              className="absolute left-0"
+              style={{ top: b.top }}
+              initial={{ x: "-5vw" }}
+              animate={{ x: "105vw", y: [0, -12, 4, -6, 0] }}
+              transition={{
+                x: { duration: b.dur, delay: b.delay, repeat: Infinity, ease: "linear" },
+                y: { duration: 9, repeat: Infinity, ease: "easeInOut" },
+              }}
+            >
+              <motion.svg
+                viewBox="0 0 24 10"
+                width={18 * b.s}
+                height={8 * b.s}
+                animate={{ scaleY: [1, 0.35, 1] }}
+                transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
+              >
+                <path
+                  d="M1 6 Q6 1 12 6 Q18 1 23 6"
+                  fill="none"
+                  stroke="rgba(15,30,60,0.55)"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </motion.svg>
+            </motion.div>
+          ))}
+        </motion.div>
+
         {/* ============================================================ CELESTIAL ORB (SUN & MOON POSITIONED TO THE LEFT) */}
         <div
           className="absolute z-[4] pointer-events-none top-[80px] sm:top-[11vh] md:top-[12vh] lg:top-[12vh] right-[28vw] sm:right-[34vw] md:right-[38vw] lg:right-[44vw] w-14 h-14 sm:w-24 sm:h-24 md:w-[100px] md:h-[100px]"
@@ -136,7 +209,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
       className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full pointer-events-none"
       style={{
         background:
-          "radial-gradient(circle, rgba(255,249,214,0.55) 0%, rgba(253,224,71,0.25) 40%, rgba(251,191,36,0.06) 65%, transparent 78%)",
+          "radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.25) 40%, rgba(255,255,255,0.06) 65%, transparent 78%)",
       }}
     />
 
@@ -169,30 +242,30 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
 
         {/* Outer Broad Atmospheric Sunbeam Gradient */}
         <linearGradient id="sunOuterAtmosphereGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#fff9d6" stopOpacity="0.45" />
-          <stop offset="35%" stopColor="#fef08a" stopOpacity="0.22" />
-          <stop offset="68%" stopColor="#fde047" stopOpacity="0.08" />
-          <stop offset="90%" stopColor="#f59e0b" stopOpacity="0.02" />
-          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+          <stop offset="35%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="68%" stopColor="#f8fbff" stopOpacity="0.08" />
+          <stop offset="90%" stopColor="#f8fbff" stopOpacity="0.02" />
+          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
         </linearGradient>
 
         {/* Primary Volumetric Sunlight Cone Gradient */}
         <linearGradient id="sunPrimaryConeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
-          <stop offset="14%" stopColor="#fffde7" stopOpacity="0.65" />
-          <stop offset="40%" stopColor="#fef08a" stopOpacity="0.40" />
-          <stop offset="72%" stopColor="#fde047" stopOpacity="0.24" />
-          <stop offset="92%" stopColor="#facc15" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          <stop offset="14%" stopColor="#ffffff" stopOpacity="0.65" />
+          <stop offset="40%" stopColor="#ffffff" stopOpacity="0.40" />
+          <stop offset="72%" stopColor="#f8fbff" stopOpacity="0.24" />
+          <stop offset="92%" stopColor="#f8fbff" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
         </linearGradient>
 
         {/* High-Luminosity Central Core Photon Beam */}
         <linearGradient id="sunCoreBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
-          <stop offset="16%" stopColor="#fffbeb" stopOpacity="0.70" />
-          <stop offset="46%" stopColor="#fef08a" stopOpacity="0.34" />
-          <stop offset="80%" stopColor="#fde047" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#fde047" stopOpacity="0" />
+          <stop offset="16%" stopColor="#ffffff" stopOpacity="0.70" />
+          <stop offset="46%" stopColor="#ffffff" stopOpacity="0.34" />
+          <stop offset="80%" stopColor="#f8fbff" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -231,7 +304,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
       className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full pointer-events-none"
       style={{
         background:
-          "radial-gradient(circle, rgba(255,249,214,0.50) 0%, rgba(253,224,71,0.22) 40%, rgba(251,191,36,0.05) 65%, transparent 78%)",
+          "radial-gradient(circle, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0.22) 40%, rgba(255,255,255,0.05) 65%, transparent 78%)",
       }}
     />
 
@@ -258,26 +331,26 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
         </filter>
 
         <linearGradient id="sunMobileAtmosphereGrad" x1="0%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stopColor="#fff9d6" stopOpacity="0.45" />
-          <stop offset="35%" stopColor="#fef08a" stopOpacity="0.22" />
-          <stop offset="70%" stopColor="#fde047" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+          <stop offset="35%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="70%" stopColor="#f8fbff" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
         </linearGradient>
 
         <linearGradient id="sunMobileConeGrad" x1="0%" y1="0%" x2="90%" y2="100%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
-          <stop offset="16%" stopColor="#fffde7" stopOpacity="0.65" />
-          <stop offset="45%" stopColor="#fef08a" stopOpacity="0.38" />
-          <stop offset="78%" stopColor="#fde047" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          <stop offset="16%" stopColor="#ffffff" stopOpacity="0.65" />
+          <stop offset="45%" stopColor="#ffffff" stopOpacity="0.38" />
+          <stop offset="78%" stopColor="#f8fbff" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
         </linearGradient>
 
         <linearGradient id="sunMobileCoreGrad" x1="0%" y1="0%" x2="90%" y2="100%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
-          <stop offset="18%" stopColor="#fffbeb" stopOpacity="0.68" />
-          <stop offset="50%" stopColor="#fef08a" stopOpacity="0.32" />
-          <stop offset="85%" stopColor="#fde047" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#fde047" stopOpacity="0" />
+          <stop offset="18%" stopColor="#ffffff" stopOpacity="0.68" />
+          <stop offset="50%" stopColor="#ffffff" stopOpacity="0.32" />
+          <stop offset="85%" stopColor="#f8fbff" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
         </linearGradient>
       </defs>
 

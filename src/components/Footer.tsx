@@ -49,14 +49,6 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:info@hindled.com"
-                  className="hover:text-signal transition-colors flex items-center gap-1.5"
-                >
-                  info@hindled.com
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://x.com/Hindled_7"
                   target="_blank"
                   rel="noreferrer"
@@ -126,8 +118,8 @@ export function Footer() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-signal" />
-                  <a href="tel:+919560121310" className="hover:text-signal transition-colors font-mono text-xs">
-                    +91 9560121310
+                  <a href="tel:+919560621310" className="hover:text-signal transition-colors font-mono text-xs">
+                    +91 9560621310
                   </a>
                 </div>
                 <div className="flex items-center gap-2 pt-1 border-t border-paper/10">

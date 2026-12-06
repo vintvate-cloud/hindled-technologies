@@ -67,17 +67,11 @@ export default function ContactPage() {
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-signal shrink-0" />
-                <a href="mailto:info@hindled.com" className="text-sm font-mono text-ink/70 hover:text-signal">
-                  info@hindled.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-signal shrink-0" />
                 <div>
                   <span className="text-[10px] text-ink/50 uppercase font-mono block">Direct Desk</span>
-                  <a href="tel:+919560121310" className="text-sm font-mono font-bold text-ink hover:text-signal">
-                    +91 9560121310
+                  <a href="tel:+919560621310" className="text-sm font-mono font-bold text-ink hover:text-signal">
+                    +91 9560621310
                   </a>
                 </div>
               </div>

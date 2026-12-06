@@ -150,17 +150,11 @@ export function ContactDrawer() {
                         </a>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-signal shrink-0" />
-                        <a href="mailto:info@hindled.com" className="text-xs font-mono text-ink/70 hover:text-signal transition-colors">
-                          info@hindled.com
-                        </a>
-                      </div>
-                      <div className="flex items-center gap-2">
                         <Phone className="w-4 h-4 text-signal shrink-0" />
                         <div>
                           <span className="text-[10px] text-ink/50 uppercase font-mono block">Direct</span>
-                          <a href="tel:+919560121310" className="text-xs font-mono font-bold text-ink hover:text-signal transition-colors">
-                            +91 9560121310
+                          <a href="tel:+919560621310" className="text-xs font-mono font-bold text-ink hover:text-signal transition-colors">
+                            +91 9560621310
                           </a>
                         </div>
                       </div>
@@ -212,7 +206,6 @@ function ContactForm() {
       message: String(formData.get("message") || ""),
       _subject: `New Project Inquiry — ${String(formData.get("company") || "HINDLED Website")}`,
       _replyto: String(formData.get("email") || ""),
-      _cc: "info@hindled.com",
       _template: "table",
       _captcha: "false",
     };
