@@ -82,7 +82,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
       className="relative w-full h-[220vh] sm:h-[220vh] md:h-[240vh] bg-[#071538] touch-pan-y"
     >
       {/* Sticky Fullscreen Cinematic Hero Stage */}
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-center select-none bg-[#071538]">
+      <div className="sticky top-0 h-[100svh] sm:h-[100dvh] w-full overflow-hidden flex flex-col justify-center select-none bg-[#071538] transform-gpu">
 
         {/* ============================================================ 3 GPU-ACCELERATED SKY LAYERS (0 REFLOWS / 120FPS MOBILE PERFORMANCE) */}
 

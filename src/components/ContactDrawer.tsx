@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useLenis } from "lenis/react";
 import { Mail, Phone, MapPin, ZapOff, CheckCircle2 } from "lucide-react";
 
 interface ContactDrawerContextType {
@@ -16,6 +17,7 @@ export function ContactDrawerProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
   const pathname = location.pathname;
+  const lenis = useLenis();
 
   const openDrawer = () => setIsOpen(true);
   
@@ -39,13 +41,16 @@ export function ContactDrawerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      lenis?.stop();
     } else {
       document.body.style.overflow = "";
+      lenis?.start();
     }
     return () => {
       document.body.style.overflow = "";
+      lenis?.start();
     };
-  }, [isOpen]);
+  }, [isOpen, lenis]);
 
   return (
     <ContactDrawerContext.Provider value={{ isOpen, openDrawer, closeDrawer }}>

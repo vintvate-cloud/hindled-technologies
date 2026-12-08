@@ -78,11 +78,11 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     max-width: 100%;
+    overscroll-behavior-y: none;
   }
 
   body {
@@ -92,6 +92,7 @@
     font-feature-settings: "ss01", "cv11";
     overflow-x: clip;
     max-width: 100%;
+    -webkit-overflow-scrolling: touch;
   }
 
   ::selection {

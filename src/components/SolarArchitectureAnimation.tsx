@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   Sun,
   Shield,
@@ -80,8 +80,14 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
     target: cardRef,
     offset: ["start 18%", "end 18%"],
   });
-  const stackScale = useTransform(scrollYProgress, [0, 1], [1, index === total - 1 ? 1 : 0.92]);
-  const stackOpacity = useTransform(scrollYProgress, [0, 1], [1, index === total - 1 ? 1 : 0.72]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    mass: 0.15,
+    restDelta: 0.001,
+  });
+  const stackScale = useTransform(smoothProgress, [0, 1], [1, index === total - 1 ? 1 : 0.92]);
+  const stackOpacity = useTransform(smoothProgress, [0, 1], [1, index === total - 1 ? 1 : 0.72]);
 
   return (
     <div
@@ -95,17 +101,17 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
     >
       <motion.div
         style={{ scale: stackScale, opacity: stackOpacity }}
-        initial={{ y: 36 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: false, amount: 0.08 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full relative rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 p-5 sm:p-12 lg:p-14 shadow-[0_-6px_25px_rgba(0,0,0,0.03),_0_25px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] transition-shadow overflow-hidden group origin-top will-change-transform"
+        className="w-full relative rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 p-5 sm:p-12 lg:p-14 shadow-[0_-6px_25px_rgba(0,0,0,0.03),_0_25px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] transition-shadow overflow-hidden group origin-top will-change-transform transform-gpu"
       >
-        {/* Subtle Colored Ambient Bloom */}
+        {/* Lightweight static glow on mobile for 60fps touch scroll; animated bloom on sm+ */}
+        <div
+          className="sm:hidden absolute -right-16 -top-16 w-48 h-48 rounded-full opacity-15 blur-2xl pointer-events-none"
+          style={{ background: layer.color }}
+        />
         <motion.div
           animate={{ scale: [1, 1.12, 1], opacity: [0.18, 0.28, 0.18] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none"
+          className="hidden sm:block absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none"
           style={{ background: layer.color }}
         />
 
@@ -114,7 +120,13 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
           {layer.number}
         </span>
 
-        <div className="relative z-10 max-w-3xl">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 max-w-3xl"
+        >
           {/* Layer Header Badge */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-8">
             <span
@@ -162,7 +174,7 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
               </span>
             ))}
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   );
@@ -179,7 +191,7 @@ export function SolarArchitectureAnimation() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="mb-14 sm:mb-20 max-w-3xl"
         >
