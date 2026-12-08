@@ -201,7 +201,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
         >
   {/* Day Mode Volumetric Conical Sunlight Beam (Spreads from Sun and distributes cleanly across the ADITI Solar Sleeve) */}
   <motion.div
-    className="hidden sm:block absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
+    className="hidden sm:block sm:portrait:hidden absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
     style={{ opacity: sunOpacity }}
   >
     {/* Outer Wide Atmospheric Solar Corona around Sun */}
@@ -296,12 +296,12 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
 
   {/* Mobile Volumetric Conical Sunbeam (Streaming down from Sun and expanding over the ADITI column) */}
   <motion.div
-    className="sm:hidden absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
+    className="sm:hidden sm:portrait:block absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
     style={{ opacity: sunOpacity }}
   >
     {/* Outer Wide Atmospheric Solar Corona around Sun on mobile */}
     <div
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full pointer-events-none"
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:portrait:w-44 sm:portrait:h-44 rounded-full pointer-events-none"
       style={{
         background:
           "radial-gradient(circle, rgba(255,249,214,0.50) 0%, rgba(253,224,71,0.22) 40%, rgba(251,191,36,0.05) 65%, transparent 78%)",
@@ -310,7 +310,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
 
     {/* Volumetric Conical Sunlight Fan: Apex at Sun -> Expands outward -> Strictly stops at Pole Left Face */}
     <svg
-      className="absolute top-[35%] left-[40%] w-[28vw] h-[66vh] pointer-events-none mix-blend-screen overflow-hidden"
+      className="absolute top-[35%] left-[40%] w-[28vw] h-[66vh] sm:portrait:w-[24vw] sm:portrait:h-[58vh] pointer-events-none mix-blend-screen overflow-hidden"
       viewBox="0 0 300 660"
       preserveAspectRatio="none"
     >
@@ -431,7 +431,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
         </div>
 
         {/* ============================================================ ADITI SOLAR SMART POLE */}
-        <div className="absolute right-[-4vw] sm:right-[1.5vw] md:right-[3vw] lg:right-[4vw] bottom-0 z-10 h-[42vh] sm:h-[70vh] md:h-[82vh] lg:h-[86vh] pointer-events-none flex items-end justify-center select-none transform-gpu">
+        <div className="absolute right-[-4vw] sm:right-[1.5vw] md:right-[3vw] lg:right-[4vw] sm:portrait:right-[2vw] bottom-0 z-10 h-[42vh] sm:h-[70vh] md:h-[82vh] lg:h-[86vh] sm:portrait:h-[50vh] pointer-events-none flex items-end justify-center select-none transform-gpu">
 
           {/* Smart Pole Image Container */}
           <div className="relative z-10 h-full flex items-end justify-center">
@@ -621,9 +621,9 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
         </div>
 
         {/* ============================================================ HERO CONTENT / TYPOGRAPHY / HEADLINE */}
-        <div className="relative z-20 mx-auto w-full max-w-[1550px] px-5 sm:px-10 lg:px-14 pt-[94px] sm:pt-28 md:pt-32 pb-6 sm:pb-16 flex flex-col justify-start sm:justify-center h-full pointer-events-none">
+        <div className="relative z-20 mx-auto w-full max-w-[1550px] px-5 sm:px-10 lg:px-14 pt-[94px] sm:pt-28 md:pt-32 sm:portrait:pt-36 pb-6 sm:pb-16 flex flex-col justify-start sm:justify-center sm:portrait:justify-start h-full pointer-events-none">
           {/* Main Headline & Value Proposition */}
-          <div className="max-w-full sm:max-w-2xl lg:max-w-3xl pointer-events-auto py-0 sm:py-8">
+          <div className="max-w-full sm:max-w-2xl lg:max-w-3xl sm:portrait:max-w-[82vw] pointer-events-auto py-0 sm:py-8">
 
             {/* Heritage Badge */}
             <motion.div
@@ -639,7 +639,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
             </motion.div>
 
             {/* Animated Main Headline (Original Text) */}
-            <h1 className="font-display text-white text-[8vw] sm:text-5xl md:text-[4.2vw] lg:text-[3.75rem] font-extrabold leading-[1.02] sm:leading-[0.95] tracking-[-0.03em] drop-shadow-2xl">
+            <h1 className="font-display text-white text-[8vw] sm:text-5xl md:text-[4.2vw] lg:text-[3.75rem] sm:portrait:text-[7.2vw] font-extrabold leading-[1.02] sm:leading-[0.95] tracking-[-0.03em] drop-shadow-2xl">
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}

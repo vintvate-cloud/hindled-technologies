@@ -55,14 +55,14 @@ export function Navbar() {
         </Link>
 
         {/* Center menu links (desktop) */}
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-0.5 xl:gap-2 lg:flex">
           {links.map((l) => {
             const active =
               l.to === "/products"
                 ? pathname === "/products" || pathname.startsWith("/products/")
                 : pathname === l.to;
 
-            const baseStyle = `rounded-full px-5 py-2.5 text-xs md:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+            const baseStyle = `rounded-full px-3 xl:px-5 py-2.5 text-xs xl:text-sm font-semibold whitespace-nowrap uppercase tracking-wider transition-all duration-300 cursor-pointer ${
               active
                 ? "bg-ink text-paper shadow-md"
                 : "text-ink/80 hover:text-ink hover:bg-black/5"
@@ -96,15 +96,17 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-3">
           <button
             onClick={openDrawer}
-            className="hidden lg:inline-flex items-center gap-2 rounded-full bg-signal hover:bg-signal/90 text-white px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-signal whitespace-nowrap hover:bg-signal/90 text-white px-4 xl:px-5 py-2.5 text-[11px] xl:text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer"
           >
-            Engineering Desk →
+            {/* Shorter label where the full menu links also need the space (1024–1279px) */}
+            <span className="lg:hidden xl:inline">Engineering Desk →</span>
+            <span className="hidden lg:inline xl:hidden">Enquire →</span>
           </button>
 
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle Menu"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 text-ink hover:bg-black/5 transition-colors md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 text-ink hover:bg-black/5 transition-colors lg:hidden"
           >
             {open ? "✕" : "≡"}
           </button>
@@ -119,7 +121,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-24 left-1/2 z-40 flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2 rounded-[32px] p-7 shadow-2xl backdrop-blur-2xl md:hidden border border-black/10 bg-paper/95 text-ink"
+            className="fixed top-24 left-1/2 z-40 flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2 rounded-[32px] p-7 shadow-2xl backdrop-blur-2xl lg:hidden border border-black/10 bg-paper/95 text-ink"
           >
             {links.map((l, i) => {
               const active = pathname === l.to;
