@@ -197,7 +197,9 @@ export function FeaturedProductsSection() {
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (!scrollDriven) return;
     setInScrollZone(p > 0 && p < 1);
-    const target = Math.min(enrichedList.length - 1, Math.floor(p * enrichedList.length));
+    // Always map scroll position to a product: above the section = first product.
+    const clamped = Math.max(0, Math.min(1, p));
+    const target = Math.min(enrichedList.length - 1, Math.floor(clamped * enrichedList.length));
     const desired = target + 1;
     if (desired !== activeSlide) {
       isAnimatingRef.current = false;
@@ -206,9 +208,20 @@ export function FeaturedProductsSection() {
     }
   });
 
+  // When scroll mode turns on (or on load), sync the carousel to the scroll position,
+  // so it starts from the first product whenever the user arrives at the section.
+  useEffect(() => {
+    if (!scrollDriven) return;
+    const p = Math.max(0, Math.min(1, scrollYProgress.get()));
+    const target = Math.min(enrichedList.length - 1, Math.floor(p * enrichedList.length));
+    setTransitionEnabled(false);
+    setActiveSlide(target + 1);
+  }, [scrollDriven]);
+
   // Gentle auto-advance every 4.5 seconds (paused while scroll is driving the carousel)
   useEffect(() => {
-    if (isPaused || (scrollDriven && inScrollZone)) return;
+    // On desktop the scroll position owns the carousel, so no auto-advance there.
+    if (isPaused || scrollDriven) return;
     const interval = setInterval(() => {
       next();
     }, 4500);
