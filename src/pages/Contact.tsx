@@ -21,16 +21,16 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="bg-paper pt-40 pb-20">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
-          <div className="flex items-center gap-2 mb-6">
+      <section className="bg-paper pt-28 pb-10 sm:pt-36 sm:pb-16 lg:pt-40 lg:pb-20">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6">
             <span className="text-mono text-signal font-bold text-xs uppercase tracking-widest">— Signal / Contact</span>
             <span className="inline-flex items-center gap-1 text-[10px] font-mono text-signal font-bold bg-signal/10 px-3 py-1 rounded-full">
               <ZapOff className="w-3 h-3" />
               100% Zero-Grid Solar Infrastructure
             </span>
           </div>
-          <h1 className="text-display text-ink text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[0.95] font-bold">
+          <h1 className="text-display text-ink text-[2.4rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[0.95] font-bold">
             LET'S BUILD
             <br />
             THE FUTURE OF
@@ -40,9 +40,9 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-paper pb-32">
-        <div className="mx-auto grid max-w-[1600px] gap-16 px-6 md:grid-cols-12 lg:px-10">
-          <div className="md:col-span-5">
+      <section className="bg-paper pb-16 sm:pb-24 lg:pb-32">
+        <div className="mx-auto grid max-w-[1600px] gap-10 lg:gap-16 px-5 sm:px-6 lg:grid-cols-12 lg:px-10">
+          <div className="order-2 lg:order-none lg:col-span-5">
             <div className="text-mono text-ink/50 mb-6 text-xs uppercase tracking-widest font-bold">Registered Headquarters</div>
             <div className="space-y-6">
               <div className="hairline-t pt-4">
@@ -58,7 +58,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-12 hairline-t pt-6 space-y-4">
+            <div className="mt-8 lg:mt-12 hairline-t pt-6 space-y-4">
               <div className="text-mono text-ink/50 text-xs uppercase tracking-widest font-bold">Direct Channels</div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-signal shrink-0" />
@@ -87,14 +87,14 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="md:col-span-7 bg-stone/40 p-8 sm:p-12 rounded-[32px] border border-ink/5">
-            <h3 className="font-display text-2xl font-bold text-ink mb-6">Project Inquiry</h3>
-            <p className="text-sm text-ink/70 font-light mb-6">
+          <div className="order-1 lg:order-none lg:col-span-7 bg-stone/40 p-6 sm:p-10 lg:p-12 rounded-[24px] sm:rounded-[32px] border border-ink/5">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-ink mb-3 sm:mb-6">Project Inquiry</h3>
+            <p className="text-[15px] sm:text-sm text-ink/75 font-normal mb-5 sm:mb-6">
               Click below to launch the contact drawer or submit your project requirements to our engineering desk.
             </p>
             <button
               onClick={openDrawer}
-              className="rounded-full bg-ink hover:bg-signal px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
+              className="rounded-full bg-ink hover:bg-signal px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-all cursor-pointer shadow-lg inline-flex items-center justify-center gap-2 w-full sm:w-auto"
             >
               Open Project Signal Drawer →
             </button>

@@ -238,7 +238,7 @@ export function FeaturedProductsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10 sm:mb-14 will-change-transform transform-gpu"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-8 mb-8 sm:mb-12 lg:mb-14 will-change-transform transform-gpu"
         >
           <div>
             <motion.span
@@ -250,10 +250,10 @@ export function FeaturedProductsSection() {
             >
               — BENCHMARK HARDWARE
             </motion.span>
-            <h2 className="text-display text-ink text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-[-0.03em]">
+            <h2 className="text-display text-ink text-[1.75rem] sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-[-0.03em]">
               Featured <span className="text-signal">Products.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-base sm:text-lg text-ink/85 font-medium leading-relaxed">
+            <p className="mt-3 sm:mt-4 max-w-xl text-[15px] sm:text-lg text-ink/80 font-medium leading-relaxed">
               Explore our leading solar street lights and smart poles, built for roads, campuses, parks, and large outdoor projects — powered 100% by the sun with zero electricity bills.
             </p>
           </div>

@@ -69,13 +69,13 @@ export default function TechPage() {
         className="fixed top-0 left-0 right-0 h-[2.5px] bg-signal origin-left z-40 pointer-events-none will-change-transform"
       />
 
-      <section className="bg-paper pt-32 sm:pt-40 pb-16 sm:pb-20">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+      <section className="bg-paper pt-28 sm:pt-36 lg:pt-40 pb-10 sm:pb-16 lg:pb-20">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: SMOOTH_EASE }}
-            className="text-mono mb-6 sm:mb-8 text-ink/60"
+            className="text-mono mb-4 sm:mb-8 text-ink/60"
           >
             — Discipline / Technology
           </motion.div>
@@ -83,17 +83,17 @@ export default function TechPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: SMOOTH_EASE }}
-            className="text-display text-ink text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.02] font-bold will-change-transform transform-gpu"
+            className="text-display text-ink text-[2.1rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.04] font-bold will-change-transform transform-gpu"
           >
             INTELLIGENT
             <br />
-            <span className="text-signal block mt-3 sm:mt-5">ILLUMINATION.</span>
+            <span className="text-signal block mt-2 sm:mt-5">ILLUMINATION.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16, ease: SMOOTH_EASE }}
-            className="mt-8 max-w-xl text-sm leading-relaxed text-ink/70 will-change-transform transform-gpu"
+            className="mt-5 sm:mt-8 max-w-xl text-[15px] sm:text-base leading-relaxed text-ink/75 will-change-transform transform-gpu"
           >
             Every HINDLED Technologies luminaire is the sum of six engineering disciplines working in concert.
             Below: the systems behind the performance.
@@ -101,8 +101,8 @@ export default function TechPage() {
         </div>
       </section>
 
-      <section className="bg-paper pb-24 sm:pb-32 overflow-x-clip">
-        <div className="mx-auto grid max-w-[1600px] gap-px bg-border px-0 lg:grid-cols-2">
+      <section className="bg-paper pb-14 sm:pb-24 lg:pb-32 overflow-x-clip">
+        <div className="mx-auto grid max-w-[1600px] gap-px bg-border px-0 md:grid-cols-2">
           {pillars.map((p, i) => {
             const fromLeft = i % 2 === 0;
             return (
@@ -113,11 +113,11 @@ export default function TechPage() {
                 viewport={{ once: false, amount: 0.14 }}
                 transition={{ duration: 0.65, delay: (i % 2) * 0.08, ease: SMOOTH_EASE }}
                 whileTap={{ scale: 0.985 }}
-                className="group relative bg-paper p-6 sm:p-10 lg:p-16 will-change-transform transform-gpu"
+                className="group relative bg-paper px-5 py-8 sm:p-10 lg:p-16 will-change-transform transform-gpu"
               >
                 <div className="flex items-baseline justify-between">
-                  <span className="text-mono text-signal font-bold">{p.n}</span>
-                  <span className="text-mono text-ink/40">PILLAR</span>
+                  <span className="text-mono text-signal font-bold text-sm sm:text-base">{p.n}</span>
+                  <span className="text-mono text-ink/40 text-[11px] sm:text-sm">PILLAR</span>
                 </div>
                 <motion.div
                   initial={{ scaleX: 0 }}
@@ -126,30 +126,30 @@ export default function TechPage() {
                   transition={{ duration: 0.6, delay: 0.12, ease: SMOOTH_EASE }}
                   className="mt-4 h-[2px] w-10 bg-signal/60 origin-left rounded-full"
                 />
-                <h2 className="text-display mt-5 text-2xl text-ink sm:text-3xl md:text-4xl font-bold group-hover:text-signal transition-colors duration-300">
+                <h2 className="text-display mt-4 sm:mt-5 text-[1.5rem] leading-tight text-ink sm:text-3xl lg:text-4xl font-bold group-hover:text-signal transition-colors duration-300">
                   {p.t}
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/70">{p.d}</p>
+                <p className="mt-3 sm:mt-4 max-w-md text-[15px] sm:text-sm lg:text-base leading-relaxed text-ink/75">{p.d}</p>
               </motion.div>
             );
           })}
         </div>
       </section>
 
-      <section className="bg-ink py-24 sm:py-32 text-paper overflow-x-clip">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+      <section className="bg-ink py-14 sm:py-24 lg:py-32 text-paper overflow-x-clip">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
           <motion.h2
             initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.18 }}
             transition={{ duration: 0.7, ease: SMOOTH_EASE }}
-            className="text-display text-4xl sm:text-5xl md:text-6xl leading-[0.95] font-bold will-change-transform transform-gpu"
+            className="text-display text-[2.1rem] sm:text-5xl lg:text-6xl leading-[1] sm:leading-[0.95] font-bold will-change-transform transform-gpu"
           >
             STANDARDS WE
             <br />
             <span className="text-signal">EXCEED.</span>
           </motion.h2>
-          <div className="mt-14 sm:mt-16 grid grid-cols-2 gap-8 sm:gap-10 md:grid-cols-4">
+          <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-10 lg:grid-cols-4">
             {standards.map((s, i) => (
               <motion.div
                 key={s}
@@ -166,8 +166,8 @@ export default function TechPage() {
                   transition={{ duration: 0.55, delay: (i % 4) * 0.06 + 0.08, ease: SMOOTH_EASE }}
                   className="absolute top-0 left-0 right-0 h-[1px] bg-paper/20 origin-left"
                 />
-                <div className="text-mono text-paper/60">Certified</div>
-                <div className="text-display mt-2 text-2xl">{s}</div>
+                <div className="text-mono text-paper/60 text-[11px] sm:text-sm">Certified</div>
+                <div className="text-display mt-1.5 sm:mt-2 text-xl sm:text-2xl break-words">{s}</div>
               </motion.div>
             ))}
           </div>

@@ -19,17 +19,26 @@ if (typeof window !== "undefined") {
 
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
-    <div className="overflow-hidden py-1">
+    // The in-view trigger lives on the (always visible) clipping wrapper; the inner
+    // line was being clipped while hidden, so it never counted as "in view" and
+    // stayed invisible, leaving an empty gap (very noticeable on phones).
+    <motion.div
+      className="overflow-hidden py-1"
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.1 }}
+    >
       <motion.div
-        initial={{ y: "105%", opacity: 0.2 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: false, amount: 0.15 }}
+        variants={{
+          hidden: { y: "105%", opacity: 0.2 },
+          shown: { y: "0%", opacity: 1 },
+        }}
         transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
         className="will-change-transform transform-gpu"
       >
         {children}
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -112,7 +121,7 @@ function Philosophy() {
   ];
 
   return (
-    <section ref={sectionRef} className="relative bg-paper py-20 sm:py-28 lg:py-44 overflow-x-clip">
+    <section ref={sectionRef} className="relative bg-paper py-14 sm:py-20 md:py-24 lg:py-44 overflow-x-clip">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
 
         {/* Subtle Category Badge */}
@@ -126,7 +135,7 @@ function Philosophy() {
         {/* Proportionate, Bold, Dark & Visible Headline */}
         <h2
           ref={titleRef}
-          className="text-display text-ink text-2xl sm:text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.08] sm:leading-[1.06] tracking-[-0.03em] font-extrabold max-w-5xl"
+          className="text-display text-ink text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.08] sm:leading-[1.06] tracking-[-0.03em] font-extrabold max-w-5xl"
         >
           {lines.map((line, i) => (
             <div key={i} className="overflow-hidden pb-1.5 sm:pb-2.5 pt-0.5">
@@ -136,7 +145,7 @@ function Philosophy() {
         </h2>
 
         {/* 3 Premium Glassmorphic Feature Cards with Micro-Animations */}
-        <div className="mt-16 sm:mt-20 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 sm:mt-14 lg:mt-20 grid gap-4 sm:gap-5 lg:gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tenets.map((b, i) => (
             <motion.div
               key={b.k}
@@ -146,7 +155,7 @@ function Philosophy() {
               transition={{ delay: i * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -8, transition: { duration: 0.3, ease: "easeOut" } }}
               whileTap={{ scale: 0.985 }}
-              className="group relative flex flex-col justify-between rounded-3xl bg-white/85 sm:bg-white/80 sm:backdrop-blur-md p-7 sm:p-9 border border-ink/10 hover:border-signal/50 hover:shadow-2xl hover:shadow-signal/10 transition-all shadow-sm overflow-hidden will-change-transform transform-gpu"
+              className={`group relative flex flex-col justify-between rounded-3xl bg-white/85 sm:bg-white/80 sm:backdrop-blur-md p-6 sm:p-8 lg:p-9 ${i === 2 ? "sm:col-span-2 lg:col-span-1" : ""} border border-ink/10 hover:border-signal/50 hover:shadow-2xl hover:shadow-signal/10 transition-all shadow-sm overflow-hidden will-change-transform transform-gpu`}
             >
               {/* Animated Top Laser Hairline */}
               <motion.div
@@ -167,7 +176,7 @@ function Philosophy() {
 
               <div className="relative z-10">
                 {/* Top Header: Clean SVG Icon on Right */}
-                <div className="flex items-center justify-end mb-8">
+                <div className="flex items-center justify-end mb-4 sm:mb-6 lg:mb-8">
                   {/* Circular SVG Icon Container */}
                   <motion.div
                     animate={{ y: [0, -3, 0] }}
@@ -178,16 +187,16 @@ function Philosophy() {
                   </motion.div>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl text-ink font-bold tracking-tight group-hover:text-signal transition-colors duration-300">
+                <h3 className="font-display text-xl sm:text-2xl lg:text-3xl text-ink font-bold tracking-tight group-hover:text-signal transition-colors duration-300">
                   {b.k}
                 </h3>
-                <p className="mt-4 text-base sm:text-lg leading-relaxed text-ink/85 font-medium">
+                <p className="mt-3 sm:mt-4 text-[15px] sm:text-base lg:text-lg leading-relaxed text-ink/80 font-medium">
                   {b.v}
                 </p>
               </div>
 
               {/* Bottom Tag Bar with Interactive Accent */}
-              <div className="relative z-10 mt-8 pt-5 border-t border-ink/10 flex items-center justify-between text-xs sm:text-sm font-sans font-bold text-ink/70 group-hover:text-ink transition-colors">
+              <div className="relative z-10 mt-6 lg:mt-8 pt-4 lg:pt-5 border-t border-ink/10 flex items-center justify-between text-xs sm:text-sm font-sans font-bold text-ink/70 group-hover:text-ink transition-colors">
                 <div className="flex items-center gap-2.5">
                   <span className="w-2 h-2 rounded-full bg-signal/70 group-hover:bg-signal group-hover:scale-125 transition-all" />
                   <span>{b.tag}</span>
@@ -206,23 +215,23 @@ function Philosophy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-20 sm:mt-28 rounded-3xl bg-stone/60 border border-ink/10 p-8 sm:p-12 md:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8 sm:backdrop-blur-sm shadow-sm will-change-transform transform-gpu"
+          className="mt-12 sm:mt-16 lg:mt-28 rounded-3xl bg-stone/60 border border-ink/10 p-6 sm:p-10 lg:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 sm:backdrop-blur-sm shadow-sm will-change-transform transform-gpu"
         >
           <div className="max-w-2xl">
             <div className="font-sans text-xs uppercase tracking-wider text-signal font-bold mb-3">
               Consultancy &amp; Turnkey Projects
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-ink leading-tight tracking-tight">
+            <h3 className="font-display text-[1.4rem] sm:text-3xl lg:text-4xl font-bold text-ink leading-tight tracking-tight">
               We don't just supply lights. We design <span className="text-signal">complete solar illumination systems</span> for your project.
             </h3>
-            <p className="mt-4 text-base sm:text-lg text-ink/85 leading-relaxed font-medium">
+            <p className="mt-3 sm:mt-4 text-[15px] sm:text-lg text-ink/80 leading-relaxed font-medium">
               From project evaluations and lux calculations to customized engineering solutions and turnkey installation across roads, townships, landscapes, and industrial projects.
             </p>
           </div>
 
           <button
             onClick={openDrawer}
-            className="shrink-0 rounded-full bg-signal hover:bg-signal/90 text-white font-bold uppercase tracking-widest px-8 py-4 text-xs transition-all shadow-lg hover:shadow-signal/25 cursor-pointer flex items-center gap-2 group self-start md:self-center"
+            className="shrink-0 rounded-full bg-signal hover:bg-signal/90 text-white font-bold uppercase tracking-widest px-8 py-4 text-xs transition-all shadow-lg hover:shadow-signal/25 cursor-pointer flex items-center justify-center gap-2 group w-full sm:w-auto self-stretch sm:self-start lg:self-center"
           >
             <span>Request Project Consultation</span>
             <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -257,7 +266,7 @@ function About() {
   }, [aditiImages.length]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-paper pt-8 pb-24 lg:pt-12 lg:pb-32">
+    <section ref={ref} className="relative overflow-hidden bg-paper pt-6 pb-16 sm:pb-24 lg:pt-12 lg:pb-32">
       <motion.div
         style={{ y: bigY }}
         className="text-display pointer-events-none absolute -left-[5vw] top-0 text-[26vw] leading-[0.85] tracking-[-0.05em] text-ink/[0.04]"
@@ -265,14 +274,14 @@ function About() {
         STUDIO
       </motion.div>
 
-      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 px-5 sm:px-6 lg:px-10 items-start">
+      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 px-5 sm:px-6 lg:px-10 items-start">
         <div className="lg:col-span-6 flex items-start -mt-2 lg:-mt-6 min-w-0">
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-[220px] sm:h-[460px] lg:h-[500px] overflow-hidden rounded-[24px] sm:rounded-[32px] shadow-2xl border border-ink/10 group relative bg-stone/40 select-none will-change-transform transform-gpu"
+            className="w-full aspect-[4/3] sm:aspect-auto sm:h-[460px] lg:h-[500px] overflow-hidden rounded-[24px] sm:rounded-[32px] shadow-2xl border border-ink/10 group relative bg-stone/40 select-none will-change-transform transform-gpu"
           >
             <AnimatePresence mode="wait">
               <motion.img
@@ -330,7 +339,7 @@ function About() {
           </motion.div>
         </div>
 
-        <div className="lg:col-span-6 flex flex-col justify-start -mt-2 sm:-mt-4 lg:-mt-8 min-w-0">
+        <div className="lg:col-span-6 flex flex-col justify-start sm:-mt-4 lg:-mt-8 min-w-0">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -341,7 +350,7 @@ function About() {
             About — The Studio
           </motion.div>
 
-          <h2 className="text-display mt-3 text-2xl sm:text-4xl md:text-[3.25rem] leading-[1.0] sm:leading-[0.95] tracking-[-0.04em] text-ink font-bold break-words">
+          <h2 className="text-display mt-3 text-[1.9rem] sm:text-4xl md:text-[3.25rem] leading-[1.0] sm:leading-[0.95] tracking-[-0.04em] text-ink font-bold break-words">
             <Reveal>A studio of</Reveal>
             <Reveal delay={0.1}>engineers,</Reveal>
             <Reveal delay={0.2}>
@@ -355,12 +364,12 @@ function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.65, delay: 0.15 }}
-            className="mt-4 max-w-2xl text-base sm:text-xl md:text-2xl leading-relaxed text-ink/90 font-medium"
+            className="mt-4 max-w-2xl text-[15px] sm:text-xl md:text-2xl leading-relaxed text-ink/80 font-medium"
           >
             HINDLED Technologies is a focused engineering collective specializing in precision outdoor lighting, zero-grid solar infrastructure, and broadcast stadium luminaires. Every instrument is calibrated to a project's geometry, DIALux photometric code, and atmosphere.
           </motion.p>
 
-          <div className="mt-6 grid grid-cols-2 gap-5 sm:gap-8 border-t border-ink/10 pt-5 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-8 border-t border-ink/10 pt-5">
             {[
               { k: "21", v: "Engineered Products" },
               { k: "100%", v: "Solar Grid Autonomy" },
@@ -374,8 +383,8 @@ function About() {
                 transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="min-w-0 will-change-transform transform-gpu"
               >
-                <div className="text-display text-3xl sm:text-4xl text-ink md:text-5xl font-bold">{s.k}</div>
-                <div className="text-mono mt-2 text-ink/80 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider">{s.v}</div>
+                <div className="text-display text-2xl sm:text-4xl text-ink lg:text-5xl font-bold">{s.k}</div>
+                <div className="text-mono mt-1.5 sm:mt-2 text-ink/70 text-[9px] sm:text-xs lg:text-sm font-bold uppercase tracking-wide sm:tracking-wider leading-snug">{s.v}</div>
               </motion.div>
             ))}
           </div>
@@ -394,8 +403,8 @@ function Stats() {
     { v: "21", u: "platforms", l: "Catalogue Inventory" },
   ];
   return (
-    <section className="bg-stone/60 py-16 sm:py-24 overflow-x-clip">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-6 sm:gap-10 px-5 sm:px-6 md:grid-cols-4 lg:px-10">
+    <section className="bg-stone/60 py-12 sm:py-20 lg:py-24 overflow-x-clip">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-4 gap-y-8 sm:gap-10 px-5 sm:px-6 lg:grid-cols-4 lg:px-10">
         {stats.map((s, i) => (
           <motion.div
             key={s.l}
@@ -406,7 +415,7 @@ function Stats() {
             className="min-w-0 will-change-transform transform-gpu"
           >
             <div className="text-display flex flex-wrap items-baseline gap-1.5 sm:gap-2 text-ink font-bold min-w-0">
-              <span className="text-3xl sm:text-5xl md:text-7xl">{s.v}</span>
+              <span className="text-[2rem] sm:text-5xl lg:text-7xl leading-none">{s.v}</span>
               <span className="text-mono text-signal text-[10px] sm:text-xs md:text-sm font-bold">{s.u}</span>
             </div>
             <motion.div
@@ -416,7 +425,7 @@ function Stats() {
               transition={{ delay: i * 0.07 + 0.14, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="mt-2.5 h-[2px] w-10 bg-signal/60 origin-left rounded-full"
             />
-            <div className="text-mono mt-2 text-ink/80 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider">{s.l}</div>
+            <div className="text-mono mt-2 text-ink/70 text-[10px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider leading-snug">{s.l}</div>
           </motion.div>
         ))}
       </div>
@@ -453,25 +462,25 @@ function FAQ() {
   const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={ref} className="bg-paper py-20 sm:py-32 lg:py-48 overflow-x-clip">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 px-5 sm:px-6 lg:px-10">
+    <section ref={ref} className="bg-paper py-14 sm:py-24 lg:py-48 overflow-x-clip">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 px-5 sm:px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="md:col-span-4 min-w-0 will-change-transform transform-gpu"
+          className="lg:col-span-4 min-w-0 will-change-transform transform-gpu"
         >
           <div className="text-mono text-xs uppercase tracking-widest text-signal font-bold">FAQ</div>
-          <h2 className="text-display mt-4 text-ink text-2xl sm:text-4xl md:text-[3rem] leading-[1.02] md:leading-[0.95] tracking-[-0.03em] md:tracking-[-0.04em] font-bold">
+          <h2 className="text-display mt-3 sm:mt-4 text-ink text-[1.75rem] sm:text-4xl lg:text-[3rem] leading-[1.02] lg:leading-[0.95] tracking-[-0.03em] lg:tracking-[-0.04em] font-bold">
             Engineering <span className="text-signal">questions,</span> answered.
           </h2>
-          <p className="mt-4 sm:mt-6 max-w-full sm:max-w-md text-sm sm:text-base md:text-lg leading-relaxed text-ink/85 font-medium">
+          <p className="mt-3 sm:mt-5 max-w-full sm:max-w-xl text-[15px] sm:text-base lg:text-lg leading-relaxed text-ink/85 font-medium">
             Zero-electricity solar autonomy, CCTV integration, stadium optics, warranty, and custom DIALux simulations.
           </p>
         </motion.div>
 
-        <div className="md:col-span-7 md:col-start-6 min-w-0">
+        <div className="lg:col-span-7 lg:col-start-6 min-w-0">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -485,13 +494,13 @@ function FAQ() {
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-start sm:items-center justify-between gap-4 sm:gap-6 py-5 sm:py-6 text-left cursor-pointer"
+                  className="flex w-full items-start justify-between gap-4 sm:gap-6 py-4 sm:py-6 text-left cursor-pointer"
                 >
-                  <span className="text-display text-lg sm:text-xl md:text-2xl text-ink font-bold leading-snug min-w-0 flex-1">
+                  <span className="text-display text-base sm:text-xl lg:text-2xl text-ink font-bold leading-snug min-w-0 flex-1">
                     {f.q}
                   </span>
                   <span
-                    className={`text-mono text-signal transition-transform duration-500 font-bold text-xl shrink-0 ${isOpen ? "rotate-45" : ""}`}
+                    className={`text-mono text-signal transition-transform duration-500 font-bold text-lg sm:text-xl shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-signal/10 flex items-center justify-center leading-none ${isOpen ? "rotate-45" : ""}`}
                   >
                     +
                   </span>
@@ -500,7 +509,7 @@ function FAQ() {
                   className={`grid overflow-hidden transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <p className="pb-5 sm:pb-6 pr-2 sm:pr-12 text-sm sm:text-base md:text-lg leading-relaxed text-ink/85 font-medium">
+                    <p className="pb-5 sm:pb-6 pr-2 sm:pr-12 text-[14.5px] sm:text-base lg:text-lg leading-relaxed text-ink/75 font-medium">
                       {f.a}
                     </p>
                   </div>
@@ -537,11 +546,11 @@ function Closer() {
   }, []);
 
   return (
-    <section className="bg-paper pb-20 pt-14 sm:pb-32 sm:pt-20 lg:pb-48 overflow-x-clip">
+    <section className="bg-paper pb-16 pt-10 sm:pb-24 sm:pt-16 lg:pb-48 lg:pt-20 overflow-x-clip">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
         <h2
           ref={headingRef}
-          className="text-display text-ink text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold leading-[0.95] tracking-[-0.04em]"
+          className="text-display text-ink text-[2.4rem] sm:text-6xl lg:text-[4.5rem] font-bold leading-[0.95] tracking-[-0.04em]"
         >
           <div className="overflow-hidden py-1">
             <span className="closer-line inline-block">Illuminating</span>
@@ -559,7 +568,7 @@ function Closer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 sm:mt-14 flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-6 will-change-transform transform-gpu"
+          className="mt-8 sm:mt-12 lg:mt-14 flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-6 will-change-transform transform-gpu"
         >
           <button
             onClick={openDrawer}

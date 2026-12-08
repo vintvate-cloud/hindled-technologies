@@ -139,7 +139,7 @@ export default function CategoryProductsPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-28 sm:pt-32 pb-28 overflow-x-clip">
+    <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-24 sm:pt-32 pb-16 sm:pb-24 lg:pb-28 overflow-x-clip">
       {/* Smooth Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX: scrollScaleX }}
@@ -151,7 +151,7 @@ export default function CategoryProductsPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: LUXURY_EASE }}
-          className="flex flex-col gap-4 border-b border-ink/10 pb-6"
+          className="flex flex-col gap-3 sm:gap-4 border-b border-ink/10 pb-4 sm:pb-6"
         >
           <div className="flex items-center justify-between gap-4">
             <Link
@@ -168,7 +168,7 @@ export default function CategoryProductsPage() {
           </div>
 
           {/* Minimal Quick-Switch Category Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 -mx-5 px-5 sm:mx-0 sm:px-0">
             {solutionApplications.map((app, idx) => {
               const isActive = app.id === currentApp.id;
               return (
@@ -203,21 +203,21 @@ export default function CategoryProductsPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.35, ease: LUXURY_EASE }}
-            className="mt-10 sm:mt-12"
+            className="mt-6 sm:mt-10 lg:mt-12"
           >
-            <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="mb-5 sm:mb-8 lg:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
               <div>
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-signal mb-2">
                   {String(currentIndex + 1).padStart(2, "0")} — CATEGORY
                 </span>
-                <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.02]">
+                <h1 className="font-display text-[1.75rem] sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink leading-[1.02]">
                   {currentApp.title}
                 </h1>
               </div>
             </div>
 
             {/* Text-Minimal Product Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
               {products.map((p, idx) => (
                 <MinimalProductCard
                   key={p.slug}
@@ -255,7 +255,7 @@ export default function CategoryProductsPage() {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-8 py-5 border-b border-ink/10 bg-paper">
+              <div className="flex-shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 sm:py-5 border-b border-ink/10 bg-paper">
                 <div className="flex flex-col">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-signal">
                     {selectedProduct.series} · {selectedProduct.code}
@@ -275,15 +275,15 @@ export default function CategoryProductsPage() {
               </div>
 
               {/* Modal Body */}
-              <div className="flex-grow overflow-y-auto p-6 md:p-10 no-scrollbar" data-lenis-prevent>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <div className="flex-grow overflow-y-auto p-5 sm:p-6 md:p-10 no-scrollbar" data-lenis-prevent>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
                   {/* Left Product Image */}
                   <div className="lg:col-span-5 lg:sticky lg:top-0 space-y-3">
-                    <div className="relative w-full rounded-[22px] overflow-hidden border border-ink/10 bg-stone p-6 flex items-center justify-center min-h-[300px]">
+                    <div className="relative w-full rounded-[22px] overflow-hidden border border-ink/10 bg-stone p-5 sm:p-6 flex items-center justify-center min-h-[220px] sm:min-h-[300px]">
                       <img
                         src={viewingSpecImage && selectedProduct.specImage ? selectedProduct.specImage : selectedProduct.image}
                         alt={selectedProduct.name}
-                        className="max-h-[340px] w-auto h-auto object-contain"
+                        className="max-h-[240px] sm:max-h-[340px] w-auto h-auto object-contain"
                       />
                     </div>
                   </div>
@@ -326,7 +326,7 @@ export default function CategoryProductsPage() {
                     <div className="min-h-[240px]">
                       {activeInfoTab === "overview" && (
                         <div className="space-y-6">
-                          <p className="text-sm text-ink/80 leading-relaxed font-light">
+                          <p className="text-[15px] sm:text-sm text-ink/80 leading-relaxed font-normal">
                             {selectedProduct.description}
                           </p>
 
@@ -358,8 +358,8 @@ export default function CategoryProductsPage() {
                             <tbody>
                               {Object.entries(selectedProduct.specs).map(([key, val], idx) => (
                                 <tr key={key} className={`border-b border-ink/5 ${idx % 2 === 0 ? "bg-paper" : "bg-stone/50"}`}>
-                                  <td className="px-5 py-3 font-bold text-ink/50 uppercase tracking-wider text-[10px]">{key}</td>
-                                  <td className="px-5 py-3 font-medium text-ink">{val}</td>
+                                  <td className="px-3 sm:px-5 py-3 font-bold text-ink/50 uppercase tracking-wider text-[10px] align-top w-[40%]">{key}</td>
+                                  <td className="px-3 sm:px-5 py-3 font-medium text-ink break-words">{val}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -430,32 +430,32 @@ function MinimalProductCard({
           onOpen();
         }
       }}
-      className="group flex flex-col justify-between rounded-[24px] border border-ink/10 bg-stone p-4 transition-colors duration-300 hover:border-signal hover:shadow-lg cursor-pointer will-change-transform transform-gpu"
+      className="group flex flex-col justify-between rounded-[18px] sm:rounded-[24px] border border-ink/10 bg-stone p-2.5 sm:p-4 transition-colors duration-300 hover:border-signal hover:shadow-lg cursor-pointer will-change-transform transform-gpu"
     >
       <div>
-        <div className="relative w-full rounded-[18px] bg-paper border border-ink/5 aspect-[4/3] flex items-center justify-center p-4 overflow-hidden">
+        <div className="relative w-full rounded-[14px] sm:rounded-[18px] bg-paper border border-ink/5 aspect-square sm:aspect-[4/3] flex items-center justify-center p-3 sm:p-4 overflow-hidden">
           <motion.img
             src={p.image}
             alt={p.name}
             style={{ y: imgY }}
             className="max-h-full max-w-full w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform transform-gpu"
           />
-          <span className="font-mono absolute top-3 left-3 text-[10px] bg-paper/90 backdrop-blur-md px-2.5 py-0.5 rounded-full text-ink/80 border border-ink/10 font-bold">
+          <span className="font-mono absolute top-2 left-2 sm:top-3 sm:left-3 text-[9px] sm:text-[10px] bg-paper/90 backdrop-blur-md px-2.5 py-0.5 rounded-full text-ink/80 border border-ink/10 font-bold">
             {p.code}
           </span>
         </div>
 
-        <div className="mt-4 px-1">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-signal font-bold block">
+        <div className="mt-2.5 sm:mt-4 px-0.5 sm:px-1">
+          <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-signal font-bold block truncate">
             {p.series}
           </span>
-          <h3 className="font-display mt-1 text-base sm:text-lg font-bold leading-snug text-ink tracking-tight line-clamp-2">
+          <h3 className="font-display mt-1 text-[14px] sm:text-lg font-bold leading-snug text-ink tracking-tight line-clamp-2">
             {p.name}
           </h3>
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between px-1 relative">
+      <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-ink/10 flex items-center justify-between px-0.5 sm:px-1 relative">
         <motion.span
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -463,7 +463,7 @@ function MinimalProductCard({
           transition={{ duration: 0.6, delay: (idx % 4) * 0.06 + 0.1, ease: LUXURY_EASE }}
           className="absolute top-0 left-0 h-[1.5px] w-12 bg-signal/60 origin-left"
         />
-        <span className="text-[11px] font-mono text-ink/55 truncate pr-2">
+        <span className="hidden sm:inline text-[11px] font-mono text-ink/55 truncate pr-2">
           {primarySpec}
         </span>
         <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-ink group-hover:text-signal transition-colors shrink-0">

@@ -46,7 +46,7 @@ function CategoryCard({
     >
       <Link
         to={`/products/${app.id}`}
-        className="group relative block aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[26px] border border-ink/10 bg-stone shadow-sm transition-all duration-500 hover:border-signal hover:shadow-xl"
+        className="group relative block aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[20px] sm:rounded-[26px] border border-ink/10 bg-stone shadow-sm transition-all duration-500 hover:border-signal hover:shadow-xl"
       >
         {/* Scroll-Parallax Visual Stage */}
         <motion.img
@@ -60,7 +60,7 @@ function CategoryCard({
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 transition-opacity duration-500 group-hover:from-black/85" />
 
         {/* Top Minimal Badges */}
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+        <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between">
           <span className="font-mono text-[11px] font-bold tracking-widest text-white/90 bg-black/45 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full">
             {String(idx + 1).padStart(2, "0")}
           </span>
@@ -70,11 +70,11 @@ function CategoryCard({
         </div>
 
         {/* Bottom Minimal Title & Forward Arrow */}
-        <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+        <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-end justify-between gap-3 sm:gap-4">
+          <h2 className="font-display text-lg sm:text-xl lg:text-2xl font-bold text-white tracking-tight leading-snug">
             {app.title}
           </h2>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white transition-all duration-300 group-hover:bg-signal group-hover:border-signal">
+          <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white transition-all duration-300 group-hover:bg-signal group-hover:border-signal">
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>
@@ -135,7 +135,7 @@ export default function ProductsPage() {
   });
 
   return (
-    <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-28 sm:pt-36 pb-28 overflow-x-clip">
+    <div className="relative min-h-screen bg-paper text-ink font-sans selection:bg-signal selection:text-white pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 lg:pb-28 overflow-x-clip">
       {/* Smooth Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX }}
@@ -147,18 +147,18 @@ export default function ProductsPage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: LUXURY_EASE }}
-          className="mb-10 sm:mb-14"
+          className="mb-7 sm:mb-10 lg:mb-14"
         >
           <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-signal mb-2.5">
             — PORTFOLIO
           </span>
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-ink tracking-tight leading-[1.0]">
+          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-6xl font-bold text-ink tracking-tight leading-[1.0]">
             Choose a <span className="text-signal">Category.</span>
           </h1>
         </motion.div>
 
         {/* Minimal 6-Category Selection Grid with Scroll Parallax */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
           {solutionApplications.map((app, idx) => (
             <CategoryCard
               key={app.id}
