@@ -204,24 +204,49 @@ function ContactForm() {
       company: String(formData.get("company") || ""),
       project: String(formData.get("project") || ""),
       message: String(formData.get("message") || ""),
-      _subject: `New Project Inquiry — ${String(formData.get("company") || "HINDLED Website")}`,
-      _replyto: String(formData.get("email") || ""),
-      _template: "table",
-      _captcha: "false",
+      access_key: "b858f00d-8435-4a64-bc44-d8b67f91b12b", // Web3Forms public access key (delivers to hindled77@gmail.com)
+      subject: `New Project Inquiry — ${String(formData.get("company") || "HINDLED Website")}`,
+      from_name: "HINDLED Website",
+      replyto: String(formData.get("email") || ""),
     };
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/hindled77@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      // Send as FormData (a "simple" CORS request, no preflight) with a timeout.
+      const body = new FormData();
+      Object.entries(payload).forEach(([k, v]) => body.append(k, v));
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      let response: Response;
+      try {
+        response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+          signal: controller.signal,
+        });
+      } catch {
+        // Network failure / form service unreachable -> fall back to the visitor's email app
+        const lines = [
+          `Name: ${payload.name}`,
+          `Email: ${payload.email}`,
+          `Phone: ${payload.phone}`,
+          `Company: ${payload.company}`,
+          `Project: ${payload.project}`,
+          "",
+          payload.message,
+        ].join("\n");
+        window.location.href = `mailto:hindled77@gmail.com?subject=${encodeURIComponent(
+          payload.subject
+        )}&body=${encodeURIComponent(lines)}`;
+        throw new Error(
+          "Our form service is temporarily unreachable. We've opened your email app with your inquiry pre-filled — or email hindled77@gmail.com directly."
+        );
+      } finally {
+        clearTimeout(timer);
+      }
 
       const result = await response.json().catch(() => null);
-      if (!response.ok || (result && result.success === "false")) {
+      if (!response.ok || (result && result.success === false)) {
         throw new Error(result?.message || "Unable to deliver inquiry right now.");
       }
 

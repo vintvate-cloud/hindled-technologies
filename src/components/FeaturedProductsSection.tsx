@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   featured,
@@ -169,17 +169,54 @@ export function FeaturedProductsSection() {
     }
   }, [transitionEnabled]);
 
-  // Gentle auto-advance every 4.5 seconds
+  // ---------- Scroll-driven sideways carousel (desktop) ----------
+  // On large screens the carousel pins while the user scrolls, and vertical
+  // scroll moves the products sideways one by one.
+  const scrollTrackRef = useRef<HTMLDivElement>(null);
+  const [scrollDriven, setScrollDriven] = useState(false);
+  const [inScrollZone, setInScrollZone] = useState(false);
+
   useEffect(() => {
-    if (isPaused) return;
+    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setScrollDriven(mq.matches && !reduce.matches);
+    update();
+    mq.addEventListener("change", update);
+    reduce.addEventListener("change", update);
+    return () => {
+      mq.removeEventListener("change", update);
+      reduce.removeEventListener("change", update);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: scrollTrackRef,
+    offset: ["start 12vh", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!scrollDriven) return;
+    setInScrollZone(p > 0 && p < 1);
+    const target = Math.min(enrichedList.length - 1, Math.floor(p * enrichedList.length));
+    const desired = target + 1;
+    if (desired !== activeSlide) {
+      isAnimatingRef.current = false;
+      setTransitionEnabled(true);
+      setActiveSlide(desired);
+    }
+  });
+
+  // Gentle auto-advance every 4.5 seconds (paused while scroll is driving the carousel)
+  useEffect(() => {
+    if (isPaused || (scrollDriven && inScrollZone)) return;
     const interval = setInterval(() => {
       next();
     }, 4500);
     return () => clearInterval(interval);
-  }, [isPaused, activeSlide]);
+  }, [isPaused, activeSlide, scrollDriven, inScrollZone]);
 
   return (
-    <section id="featured-products" className="relative z-10 bg-paper pt-10 pb-20 sm:pb-24 lg:pt-12 lg:pb-28 overflow-hidden">
+    <section id="featured-products" className="relative z-10 bg-paper pt-10 pb-20 sm:pb-24 lg:pt-12 lg:pb-28 overflow-x-clip">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
         
         {/* Section Header with Scroll Reveal */}
@@ -225,9 +262,15 @@ export function FeaturedProductsSection() {
           </motion.div>
         </motion.div>
 
+        {/* Scroll track: tall on desktop so the pinned carousel slides sideways as you scroll */}
+        <div
+          ref={scrollTrackRef}
+          className="relative"
+          style={scrollDriven ? { height: `${enrichedList.length * 60 + 40}vh` } : undefined}
+        >
         {/* Sliding Featured Product Showcase Card Container */}
         <div
-          className="relative"
+          className={scrollDriven ? "sticky top-[12vh]" : "relative"}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -404,6 +447,7 @@ export function FeaturedProductsSection() {
             </div>
 
           </div>
+        </div>
         </div>
 
       </div>
